@@ -43,12 +43,7 @@ input{flex:1;padding:14px 16px;border-radius:999px;border:none;font-size:16px;ou
 </div>
 
 <script>
-// WEKA LINK YAKO HAPA - kama ukiiacha hivi, app itakuuliza mara ya kwanza
-let WORKER_URL = localStorage.getItem('mwalimu_worker_url') || "";
-if(!WORKER_URL || WORKER_URL.includes("WEKA")){
-  const u = prompt("Weka link ya Cloudflare Worker yako (mfano https://xxx.workers.dev):");
-  if(u){ WORKER_URL = u.trim(); localStorage.setItem('mwalimu_worker_url', WORKER_URL); }
-}
+const WORKER_URL = "https://ai-summary-api.fsai45389.workers.dev";
 
 const WELCOME = `Karibu bro! Mimi ni Mwalimu AI. 🙏
 
@@ -68,7 +63,7 @@ if(history.length === 0){
 }
 
 function save(){ localStorage.setItem('mwalimu_history', JSON.stringify(history)); }
-function clearChat(){ if(confirm('Futa mazungumzo yote?')){ localStorage.removeItem('mwalimu_history'); history=[]; chatBox.innerHTML=''; addMsg(WELCOME,'ai'); } }
+function clearChat(){ if(confirm('Futa mazungumzo yote?')){ localStorage.removeItem('mwalimu_history'); localStorage.removeItem('mwalimu_worker_url'); history=[]; chatBox.innerHTML=''; addMsg(WELCOME,'ai'); } }
 function quick(text){ document.getElementById('input').value = text; send(); }
 
 document.getElementById('input').addEventListener('keydown', e => { if(e.key === 'Enter') send(); });
@@ -76,7 +71,6 @@ document.getElementById('input').addEventListener('keydown', e => { if(e.key ===
 async function send(){
   const inp = document.getElementById('input');
   const text = inp.value.trim(); if(!text) return;
-  if(!WORKER_URL){ alert('Weka Worker URL kwanza. Futa history ya browser au bonyeza Futa.'); return; }
   inp.value='';
   addMsg(text, 'me');
   history.push({role:"user", content:text}); save();
