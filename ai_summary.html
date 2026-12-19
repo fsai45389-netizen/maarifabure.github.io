@@ -37,8 +37,6 @@ h3{color:var(--green);font-size:18px;margin:8px 0}
 .pages{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px;flex-wrap:wrap}
 .notice{background:#e8f0ea;border-left:4px solid var(--gold);padding:14px;line-height:1.6;font-size:13px;margin:28px 0}
 footer{background:var(--green);color:white;text-align:center;padding:24px;font-size:13px;line-height:1.8}
-.top-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.top-links a{display:inline-block;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px}
 #readerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:12px}
 #readerBox{background:white;border-radius:12px;max-width:900px;margin:auto;height:95vh;display:flex;flex-direction:column;overflow:hidden}
 #readerHead{background:var(--green);color:white;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -54,15 +52,13 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 <div style="color:#e2bd69;font-size:12px;letter-spacing:2px">MAKTABA YA ELIMU YA KIKRISTO</div>
 <h1>Maarifa Bure</h1>
 <p>Jifunze Neno la Mungu, ongeza maarifa na jenga maisha yako ya kiroho kupitia vitabu.</p>
-<div class="top-links">
-<a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html" style="background:#facc15;color:#000">🎓 Mwalimu AI</a>
-<a href="chat.html" style="background:#fff;color:#123b32">💬 Ingia Chat</a>
-</div>
+<a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html" style="display:inline-block;background:#facc15;color:#000;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;margin-top:18px;font-size:17px">🎓 Mwalimu AI - Ninaweza Kuwa Mimi ✨</a>
 </header>
 <main>
 <section class="intro">
 <h2>Karibu kwenye Maktaba Yetu</h2>
 <p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p>
+<a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html" style="display:inline-block;background:#000;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;margin:10px 0">🎓 Ingia kwa Mwalimu AI</a>
 </section>
 <section class="donation">
 <h2>❤️ Saidia Maarifa Bure</h2>
@@ -167,5 +163,7 @@ $("category").addEventListener("change", applyFilter);
 $("year").textContent = new Date().getFullYear();
 loadBooks();
 </script>
+<a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html" style="position:fixed;top:15px;right:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">AI Summary</a>
+<a href="chat.html" style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">💬 Ingia Chat</a>
 </body>
 </html>
