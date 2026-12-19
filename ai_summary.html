@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mwalimu AI - Ninaweza Kuwa Mimi</title>
+<title>Mwalimu AI - eAI</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0f172a;color:#fff;height:100vh;display:flex;flex-direction:column}
 header{padding:14px 16px;text-align:center;background:#000;border-bottom:1px solid #222;position:relative}
@@ -11,11 +11,9 @@ header span{background:#facc15;color:#000;padding:3px 10px;border-radius:999px;f
 .msg{max-width:85%;padding:14px 16px;border-radius:18px;line-height:1.65;font-size:16px;white-space:pre-wrap;word-break:break-word}
 .ai{background:#fff;color:#0f172a;align-self:flex-start;border-bottom-left-radius:4px}
 .me{background:#22c55e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.quick{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;max-width:700px;width:100%;margin:auto;scrollbar-width:none}
-.quick button{white-space:nowrap;background:#1e293b;color:#fff;border:1px solid #334155;padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
-.input-area{padding:12px;background:#000;display:flex;gap:10px;max-width:700px;width:100%;margin:auto;padding-bottom:18px}
-input{flex:1;padding:14px 16px;border-radius:999px;border:none;font-size:16px;outline:none}
-#sendBtn{background:#22c55e;color:#fff;border:none;padding:14px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.input-area{padding:12px;background:#000;display:flex;flex-direction:column;gap:10px;max-width:700px;width:100%;margin:auto;padding-bottom:18px}
+input{width:100%;padding:14px 16px;border-radius:999px;border:none;font-size:16px;outline:none}
+#sendBtn{background:#22c55e;color:#fff;border:none;padding:14px 18px;border-radius:999px;font-weight:800;font-size:17px;cursor:pointer;width:100%}
 #sendBtn:disabled{opacity:.5}
 .typing{font-style:italic;color:#64748b}
 </style></head><body>
@@ -24,22 +22,14 @@ input{flex:1;padding:14px 16px;border-radius:999px;border:none;font-size:16px;ou
 <button id="clear" onclick="clearChat()">🗑 Futa</button>
 <h1>🎓 Mwalimu AI</h1>
 <p>Uliza kitabu chochote duniani - nitakufundisha kama rafiki</p>
-<span>● ONLINE • Kama Meta AI</span>
+<span>● online eAI</span>
 </header>
 
 <div id="chat"></div>
 
-<div class="quick">
-<button onclick="quick('The Blind Watchmaker')">📖 Blind Watchmaker</button>
-<button onclick="quick('Atomic Habits')">⚡ Atomic Habits</button>
-<button onclick="quick('48 Laws of Power')">👑 48 Laws</button>
-<button onclick="quick('Rich Dad Poor Dad')">💰 Rich Dad</button>
-<button onclick="quick('A Brief History of Time')">🌌 Brief History</button>
-</div>
-
 <div class="input-area">
 <input id="input" placeholder="Andika jina la kitabu au swali..." autocomplete="off">
-<button id="sendBtn" onclick="send()">Ninaweza Kuwa Mimi ✨</button>
+<button id="sendBtn" onclick="send()">Yes♥️</button>
 </div>
 
 <script>
@@ -64,7 +54,6 @@ if(history.length === 0){
 
 function save(){ localStorage.setItem('mwalimu_history', JSON.stringify(history)); }
 function clearChat(){ if(confirm('Futa mazungumzo yote?')){ localStorage.removeItem('mwalimu_history'); localStorage.removeItem('mwalimu_worker_url'); history=[]; chatBox.innerHTML=''; addMsg(WELCOME,'ai'); } }
-function quick(text){ document.getElementById('input').value = text; send(); }
 
 document.getElementById('input').addEventListener('keydown', e => { if(e.key === 'Enter') send(); });
 
@@ -85,7 +74,7 @@ async function send(){
     addMsg(reply, 'ai');
     history.push({role:"assistant", content: reply}); save();
   }catch(e){ typing.remove(); addMsg('Pole, Worker haijaunganishwa. Hakikisha umeweka link sahihi ya Worker na GROQ_API_KEY kwenye Cloudflare.', 'ai'); }
-  btn.disabled = false; btn.innerText = 'Ninaweza Kuwa Mimi ✨';
+  btn.disabled = false; btn.innerText = 'Yes♥️';
 }
 function addMsg(t, cls){
   const div = document.createElement('div');
