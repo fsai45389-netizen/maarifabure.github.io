@@ -113,42 +113,32 @@ const $ = id => document.getElementById(id);
 const pageSize = 20;
 let page = 1;
 
-// Makundi halali - ili kundi likiandikwa vibaya kidogo bado lifanane
 const VALID_CATS = ["Maisha ya Mkristo","Maombi na kufunga","Roho Mtakatifu","Imani na wokovu","Vita vya kiroho","Uongozi wa kanisa","Ndoa na mahusiano","Historia ya Kanisa","Masomo ya Biblia"];
 
 function capWords(str){
   return str.split(" ").map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(" ");
 }
 
-// FIX Namba 2: Soma Title - Author - Category kutoka kwenye jina la faili
 function parseFile(filename){
   let clean = filename.replace(/\.(pdf|epub)$/i,"").trim();
   let parts = clean.split(" - ").map(s => s.trim()).filter(Boolean);
-
   let title = parts[0] || clean;
   let author = "Maarifa Bure";
   let category = "Maisha ya Mkristo";
-
   if(parts.length === 2){
-    // Mtindo: Title - Author
     author = capWords(parts[1]);
   } else if(parts.length >= 3){
-    // Mtindo: Title - Author - Category
     author = capWords(parts[1]);
     let rawCat = parts.slice(2).join(" - ");
-    // Tafuta kundi linalofanana kwenye orodha halali
     let found = VALID_CATS.find(c => c.toLowerCase() === rawCat.toLowerCase());
     category = found || capWords(rawCat);
   }
-
-  // Kama title ilikuwa na _ au - ndogo, irekebishe
   if(!filename.includes(" - ")){
     title = clean.replace(/[_]+/g," ").trim();
     title = capWords(title);
   } else {
     title = capWords(title);
   }
-
   return { title, author, category };
 }
 
@@ -272,7 +262,7 @@ $("search").addEventListener("input", applyFilter);
 $("category").addEventListener("change", applyFilter);
 $("year").textContent = new Date().getFullYear();
 loadBooks();
-</script><a href="ai-summary.html" style="position:fixed;top:15px;right:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">AI Summary</a>
+</script><a href="ai_summary.html" style="position:fixed;top:15px;right:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">AI Summary</a>
 <a href="chat.html" style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">💬 Ingia Chat</a>
 </body>
 </html>
