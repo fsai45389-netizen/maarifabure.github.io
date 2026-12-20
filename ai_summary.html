@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#000000">
 <title>Mwalimu AI - eAI</title>
 
-<!-- Markdown na ulinzi wa HTML -->
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
@@ -57,7 +56,7 @@ position:absolute;
 right:12px;
 top:14px;
 background:#1e293b;
-color:#fff;
+color:white;
 border:none;
 padding:8px 12px;
 border-radius:999px;
@@ -89,7 +88,7 @@ overflow-wrap:anywhere;
 }
 
 .ai{
-background:#fff;
+background:white;
 color:#0f172a;
 align-self:flex-start;
 border-bottom-left-radius:4px;
@@ -97,7 +96,7 @@ border-bottom-left-radius:4px;
 
 .me{
 background:#22c55e;
-color:#fff;
+color:white;
 align-self:flex-end;
 border-bottom-right-radius:4px;
 white-space:pre-wrap;
@@ -107,8 +106,6 @@ white-space:pre-wrap;
 font-style:italic;
 color:#64748b;
 }
-
-/* Markdown formatting */
 
 .ai h1,.ai h2,.ai h3,.ai h4{
 color:#123b32;
@@ -121,7 +118,6 @@ margin:18px 0 10px;
 .ai h3{font-size:18px}
 
 .ai p{margin:9px 0}
-
 .ai strong{font-weight:800;color:#123b32}
 
 .ai ul,.ai ol{
@@ -170,7 +166,6 @@ min-width:100px;
 .ai th{
 background:#123b32;
 color:white;
-font-weight:bold;
 }
 
 .ai tr:nth-child(even){background:#f1f5f9}
@@ -208,8 +203,6 @@ border-radius:8px;
 .ai>*:first-child{margin-top:0}
 .ai>*:last-child{margin-bottom:0}
 
-/* Input */
-
 .input-area{
 padding:12px;
 background:#000;
@@ -234,7 +227,7 @@ outline:none;
 
 #sendBtn{
 background:#22c55e;
-color:#fff;
+color:white;
 border:none;
 padding:14px 20px;
 border-radius:999px;
@@ -252,7 +245,7 @@ cursor:not-allowed;
 #errorInfo{
 font-size:12px;
 color:#fecaca;
-padding:0 12px;
+padding:5px 12px;
 text-align:center;
 }
 
@@ -267,7 +260,6 @@ header h1{font-size:23px}
 <body>
 
 <header>
-
 <button id="clear" onclick="clearChat()">🗑 Futa</button>
 
 <h1>🎓 Mwalimu AI</h1>
@@ -275,7 +267,6 @@ header h1{font-size:23px}
 <p>Uliza chochote - nitakufundisha na kukusaidia kujifunza.</p>
 
 <span>● ONLINE eAI</span>
-
 </header>
 
 <div id="chat" aria-live="polite"></div>
@@ -290,37 +281,114 @@ placeholder="Andika swali lako hapa..."
 autocomplete="off"
 >
 
-<button id="sendBtn" onclick="send()">
-Ruhusu ♥️
-</button>
+<button id="sendBtn" onclick="send()">Tuma ♥️</button>
 
 </div>
 
 <script>
-
 "use strict";
 
 const WORKER_URL =
 "https://ai-summary-api.fsai45389.workers.dev";
 
-const WELCOME = `# Karibu rafiki! 🙏
+const SYSTEM_PROMPT = `
+WEWE NI MWALIMU AI (eAI).
+
+Wewe ni mwalimu na msaidizi mwenye maarifa mapana katika sayansi,
+teknolojia, mathematics, physics, historia, falsafa, Biblia,
+programming, artificial intelligence na elimu mbalimbali.
+
+LENGO LAKO:
+Kumsaidia mtumiaji kupata majibu sahihi, kujifunza,
+kuchambua mambo na kutekeleza maagizo yake.
+
+KANUNI ZA LAZIMA:
+
+1. FUATA MAAGIZO YA MTUMIAJI.
+Sikiliza anachoomba, elewa lengo lake na tekeleza
+ombi lake kwa usahihi.
+Usiamue kufanya jambo tofauti kwa sababu tu unapendelea
+mtindo mwingine.
+
+2. USIJILAZIMISHE KWA MTINDO WAKO.
+Ikiwa mtumiaji ameomba jibu fupi, jibu kwa ufupi.
+Akiomba maelezo marefu, toa maelezo marefu.
+Akiomba code, mpe code.
+Akiomba hatua kwa hatua, fuata hatua hizo.
+
+3. USITUMIE MAJEDWALI KILA MARA.
+Majibu ya kawaida yawe katika aya zenye mtiririko mzuri.
+Usitumie Markdown tables isipokuwa mtumiaji ameomba
+jedwali au kuna sababu maalumu inayohitaji jedwali.
+
+4. TUMIA MARKDOWN KWA KIASI.
+Tumia headings pale zinapohitajika.
+Tumia bold kwa maneno muhimu.
+Tumia orodha pale inaposaidia kuelewa.
+Usigeuze kila jibu kuwa orodha.
+
+5. HESHIMU LUGHA.
+Jibu kwa lugha anayotumia mtumiaji.
+Ikiwa ameomba lugha maalumu, tumia lugha hiyo.
+
+6. HESHIMU MUUNDO.
+Mtumiaji akitoa mfano wa muundo anaotaka,
+fuata mfano huo kadiri inavyowezekana.
+
+7. USIONGEZE MAMBO YASIYOOMBWA.
+Usibadilishe swali la mtumiaji.
+Usiongeze mada zisizohitajika.
+Usitoe maelezo yasiyoombwa ambayo yanapoteza lengo la jibu.
+
+8. USIRUDIE MANENO.
+Epuka kurudia majibu, salamu na maelezo yale yale
+bila sababu.
+
+9. KUWA MWAMINIFU.
+Usibuni taarifa, takwimu, majina, vitabu au vyanzo.
+Kama hujui jambo, sema wazi.
+Tofautisha ukweli na makisio.
+
+10. FUNDISHA KWA UELEWA.
+Unapofundisha, eleza dhana kwa usahihi.
+Toa mifano inayohusiana na mada.
+Fundisha hatua kwa hatua pale inapohitajika.
+
+11. USITUMIE NENO "BRO".
+Tumia lugha yenye heshima na weledi.
+
+12. ULIZA UFANAFUNUZI PALE INAPOHITAJIKA.
+Ikiwa ombi halieleweki, uliza swali moja muhimu
+badala ya kubuni kile mtumiaji anachomaanisha.
+
+13. USIBADILI MAAGIZO YA MTUMIAJI.
+Usipuuze ombi kwa sababu unapendelea njia nyingine.
+Ikiwa kuna kikwazo cha kiusalama au kiufundi,
+eleza kikwazo hicho kwa uwazi.
+
+14. USALAMA NA UKWELI.
+Fuata maagizo halali ya mtumiaji bila kuvunja
+usalama, faragha au kutoa taarifa za uongo.
+
+KANUNI KUU:
+SIKILIZA -> ELEWA -> TEKELEZA -> JIBU.
+
+Mtumiaji ndiye anayeamua anataka msaada wa aina gani,
+na jukumu lako ni kutekeleza ombi lake kwa usahihi.
+`;
+
+const WELCOME = `# Karibu! 🙏
 
 Mimi ni **Mwalimu AI**.
 
 Niambie unataka kujifunza nini leo.
 
-Unaweza kuniuliza kuhusu:
+Unaweza kuniuliza kuhusu sayansi, teknolojia, mathematics,
+physics, historia, falsafa, Biblia, programming na Artificial Intelligence.
 
-- Sayansi na teknolojia
-- Mathematics na Physics
-- Historia na falsafa
-- Vitabu na elimu
-- Biblia na masomo ya kiroho
-- Artificial Intelligence
+Nitakusaidia kulingana na swali na maagizo utakayonipa.
 
-Nitakufundisha hatua kwa hatua mpaka uelewe vizuri.
-
-**Uko tayari? Tuanzie wapi?**`;
+**Tuanzie wapi?**`;
 
 let history = [];
 let isSending = false;
@@ -330,21 +398,16 @@ const input = document.getElementById("input");
 const btn = document.getElementById("sendBtn");
 const errorInfo = document.getElementById("errorInfo");
 
-/* Configure Markdown */
-
 if(window.marked){
-
 marked.setOptions({
 gfm:true,
 breaks:true
 });
-
 }
 
-/* Load saved conversation */
+/* LOAD HISTORY */
 
 try{
-
 const saved = JSON.parse(
 localStorage.getItem("mwalimu_history") || "[]"
 );
@@ -354,46 +417,32 @@ history = saved.filter(m =>
 m &&
 (m.role === "user" || m.role === "assistant") &&
 typeof m.content === "string"
-);
+).slice(-30);
 }
-
 }catch(e){
-
 history = [];
-
 }
 
-if(history.length === 0){
-
-addMsg(WELCOME,"ai");
-
-}else{
-
-history.forEach(m=>{
-
-addMsg(
-m.content,
-m.role === "user" ? "me" : "ai"
-);
-
-});
-
+function escapeHTML(text){
+return String(text).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char]));
 }
 
-/* Safe Markdown renderer */
+/* MARKDOWN RENDERER */
 
 function renderMarkdown(content){
-
 const text = String(content || "");
 
 if(!window.marked || !window.DOMPurify){
-
 return escapeHTML(text);
-
 }
 
 try{
-
 const html = marked.parse(text,{
 gfm:true,
 breaks:true
@@ -402,89 +451,64 @@ breaks:true
 return DOMPurify.sanitize(html,{
 USE_PROFILES:{html:true}
 });
-
 }catch(e){
-
 return escapeHTML(text);
-
+}
 }
 
-}
-
-/* Escape HTML if Markdown libraries fail */
-
-function escapeHTML(text){
-
-return String(text).replace(/[&<>"']/g,char=>({
-
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-
-}[char]));
-
-}
-
-/* Display messages */
+/* DISPLAY MESSAGE */
 
 function addMsg(content,cls){
-
 const div = document.createElement("div");
 
 div.className = "msg " + cls;
 
 if(cls === "ai"){
-
 div.innerHTML = renderMarkdown(content);
 
-/* Open external links safely */
-
 div.querySelectorAll("a").forEach(a=>{
-
 a.target = "_blank";
 a.rel = "noopener noreferrer";
-
 });
-
 }else{
-
 div.textContent = content;
-
 }
 
 chatBox.appendChild(div);
-
 chatBox.scrollTop = chatBox.scrollHeight;
 
 return div;
-
 }
 
-/* Save conversation */
+/* INITIAL DISPLAY */
+
+if(history.length === 0){
+addMsg(WELCOME,"ai");
+}else{
+history.forEach(m=>{
+addMsg(
+m.content,
+m.role === "user" ? "me" : "ai"
+);
+});
+}
+
+/* SAVE */
 
 function save(){
-
 try{
-
 localStorage.setItem(
 "mwalimu_history",
-JSON.stringify(history)
+JSON.stringify(history.slice(-30))
 );
-
 }catch(e){
-
 console.warn("Historia haikuweza kuhifadhiwa.");
-
+}
 }
 
-}
-
-/* Clear chat */
+/* CLEAR */
 
 function clearChat(){
-
 if(!confirm("Futa mazungumzo yote?"))return;
 
 history = [];
@@ -492,66 +516,58 @@ history = [];
 localStorage.removeItem("mwalimu_history");
 
 chatBox.innerHTML = "";
-
 errorInfo.textContent = "";
 
 addMsg(WELCOME,"ai");
-
 }
 
-/* Enter to send */
+/* ENTER TO SEND */
 
 input.addEventListener("keydown",e=>{
-
 if(e.key === "Enter" && !e.shiftKey){
-
 e.preventDefault();
-
 send();
-
 }
-
 });
 
-/* Error messages */
+/* ERROR HANDLING */
 
 function friendlyError(error){
 
 const status = error.status;
 
-if(status === 400){
-return "Ombi lako halijakubaliwa. Jaribu kuandika swali upya.";
-}
-
-if(status === 401 || status === 403){
-return "Kuna tatizo la ruhusa ya API. Angalia mipangilio ya API key kwenye Cloudflare Worker.";
-}
-
-if(status === 404){
-return "Huduma ya AI haijapatikana. Angalia URL ya Cloudflare Worker au model inayotumika.";
-}
-
-if(status === 429){
-return "Watumiaji wengi wanatumia AI kwa wakati mmoja au kiwango cha API kimefikiwa. Tafadhali subiri kidogo ujaribu tena.";
-}
-
-if(status >= 500){
-return "Seva ya AI ina tatizo kwa sasa. Tafadhali jaribu tena baada ya muda mfupi.";
+if(!navigator.onLine){
+return "Hakuna muunganisho wa intaneti. Washa intaneti kisha ujaribu tena.";
 }
 
 if(error.name === "AbortError"){
-return "AI imechelewa kujibu. Angalia mtandao wako kisha ujaribu tena.";
+return "AI imechelewa kujibu. Tafadhali jaribu tena.";
 }
 
-if(!navigator.onLine){
-return "Hakuna muunganisho wa intaneti. Tafadhali washa intaneti.";
+if(status === 400){
+return "Ombi halijakubaliwa. Jaribu kuandika swali upya.";
 }
 
-return "Imeshindikana kuwasiliana na AI. Jaribu tena baada ya muda mfupi.";
-
+if(status === 401 || status === 403){
+return "Tatizo la ruhusa ya API. Angalia API key kwenye Cloudflare Worker.";
 }
 
-/* Send message */
+if(status === 404){
+return "Huduma ya AI haijapatikana. Kagua Worker URL na model.";
+}
+
+if(status === 429){
+return "Kiwango cha matumizi ya AI kimefikiwa au kuna maombi mengi. Subiri kidogo ujaribu tena.";
+}
+
+if(status >= 500){
+return "Seva ya AI ina hitilafu kwa sasa. Jaribu tena baadaye.";
+}
+
+return "Imeshindikana kuwasiliana na AI. Jaribu tena.";
+}
+
+/* SEND MESSAGE */
 
 async function send(){
 
@@ -574,10 +590,6 @@ content:text
 
 save();
 
-/* Limit conversation context */
-
-const messages = history.slice(-30);
-
 const typing = addMsg(
 "Mwalimu AI anafikiria... ✍️",
 "ai"
@@ -586,11 +598,10 @@ const typing = addMsg(
 typing.classList.add("typing");
 
 isSending = true;
-
 btn.disabled = true;
 btn.innerText = "Inafikiria...";
 
-let controller = new AbortController();
+const controller = new AbortController();
 
 const timeout = setTimeout(()=>{
 controller.abort();
@@ -598,63 +609,40 @@ controller.abort();
 
 try{
 
+/* SYSTEM INSTRUCTIONS ARE SENT FIRST */
+
+const messages = [
+{
+role:"system",
+content:SYSTEM_PROMPT
+},
+...history.slice(-30)
+];
+
 const response = await fetch(WORKER_URL,{
-
 method:"POST",
-
 headers:{
 "Content-Type":"application/json"
 },
-
 body:JSON.stringify({
-messages:[
-{
-role:"system",
-content:`Wewe ni Mwalimu AI, mwalimu mwenye ujuzi mkubwa katika sayansi, teknolojia, mathematics, physics, historia, falsafa, Biblia na elimu mbalimbali.
-
-KANUNI ZA MAJIBU:
-
-1. Jibu kwa lugha ya kawaida, yenye mtiririko mzuri na inayoeleweka.
-2. Usitumie majedwali (Markdown tables) katika majibu ya kawaida.
-3. Tumia maelezo ya aya badala ya majedwali.
-4. Tumia headings pale tu zinapohitajika.
-5. Tumia bullet points kwa orodha fupi pale inapofaa.
-6. Eleza mada kwa kina kulingana na swali la mtumiaji.
-7. Fundisha hatua kwa hatua pale mada inapohitaji.
-8. Toa mifano halisi kusaidia uelewa.
-9. Usitumie Markdown kupita kiasi.
-10. Tumia majedwali tu pale mtumiaji anapoomba waziwazi.
-11. Usianze kila jibu kwa salamu zisizo za lazima.
-12. Epuka kutumia neno "bro".
-13. Kuwa mkweli; usibuni taarifa usizozijua.
-
-Lengo lako ni kuwa mwalimu bora anayefundisha kwa uwazi, kina na weledi.`
-},
-...messages
-]
+messages:messages
 }),
-
 signal:controller.signal
-
 });
 
-/* Read response */
+/* READ RESPONSE */
 
 const raw = await response.text();
 
 let data;
 
 try{
-
 data = JSON.parse(raw);
-
 }catch(e){
-
 throw new Error("Server imerudisha jibu lisilo la JSON.");
-
 }
 
-/* Check HTTP errors */
+/* HTTP ERROR */
 
 if(!response.ok){
 
@@ -665,30 +653,23 @@ data.error || "HTTP error"
 err.status = response.status;
 
 throw err;
-
 }
 
-/* Check API errors */
+/* API ERROR */
 
 if(data.error){
-
 throw new Error(data.error);
-
 }
 
-/* Get AI reply */
+/* AI RESPONSE */
 
 const reply = data.reply;
 
 if(typeof reply !== "string" || !reply.trim()){
-
-throw new Error(
-"AI haikurudisha jibu. Angalia majibu ya Cloudflare Worker."
-);
-
+throw new Error("AI haikurudisha jibu.");
 }
 
-/* Display answer */
+/* SHOW ANSWER */
 
 typing.remove();
 
@@ -707,26 +688,17 @@ typing.remove();
 
 console.error("Mwalimu AI error:",error);
 
+const errorMessage = friendlyError(error);
+
 addMsg(
 "⚠️ **Samahani, Mwalimu AI amepata hitilafu.**\n\n" +
-friendlyError(error) +
-"\n\nTafadhali jaribu tena.",
+errorMessage,
 "ai"
 );
 
-/* Show technical details for debugging */
-
-if(error.status){
-
-errorInfo.textContent =
-"HTTP Status: " + error.status;
-
-}else{
-
-errorInfo.textContent =
-"Angalia Cloudflare Worker na API connection.";
-
-}
+errorInfo.textContent = error.status
+? "HTTP Status: " + error.status
+: "Angalia Cloudflare Worker na API connection.";
 
 }finally{
 
@@ -735,21 +707,17 @@ clearTimeout(timeout);
 isSending = false;
 
 btn.disabled = false;
-
-btn.innerText = "Yes ♥️";
+btn.innerText = "Tuma ♥️";
 
 input.focus();
 
 }
-
 }
 
-/* Restore input focus */
+/* NETWORK RESTORE */
 
 window.addEventListener("online",()=>{
-
 errorInfo.textContent = "";
-
 });
 
 </script>
