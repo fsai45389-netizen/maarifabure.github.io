@@ -4,14 +4,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Mwalimu AI - eAI</title>
+
+<!-- Markdown na ulinzi wa HTML -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
 
 body{
 margin:0;
-font-family:system-ui;
+font-family:system-ui,Arial,sans-serif;
 background:#0f172a;
 color:#fff;
 height:100vh;
@@ -26,12 +31,10 @@ text-align:center;
 background:#000;
 border-bottom:1px solid #222;
 position:relative;
+flex-shrink:0;
 }
 
-header h1{
-margin:0;
-font-size:26px;
-}
+header h1{margin:0;font-size:26px}
 
 header p{
 margin:4px 0 8px;
@@ -46,6 +49,7 @@ padding:4px 12px;
 border-radius:999px;
 font-size:13px;
 font-weight:800;
+display:inline-block;
 }
 
 #clear{
@@ -71,16 +75,17 @@ gap:12px;
 max-width:700px;
 width:100%;
 margin:auto;
+scroll-behavior:smooth;
 }
 
 .msg{
-max-width:85%;
+max-width:90%;
 padding:14px 16px;
 border-radius:18px;
-line-height:1.65;
+line-height:1.7;
 font-size:16px;
-white-space:pre-wrap;
 word-break:break-word;
+overflow-wrap:anywhere;
 }
 
 .ai{
@@ -95,7 +100,115 @@ background:#22c55e;
 color:#fff;
 align-self:flex-end;
 border-bottom-right-radius:4px;
+white-space:pre-wrap;
 }
+
+.typing{
+font-style:italic;
+color:#64748b;
+}
+
+/* Markdown formatting */
+
+.ai h1,.ai h2,.ai h3,.ai h4{
+color:#123b32;
+line-height:1.4;
+margin:18px 0 10px;
+}
+
+.ai h1{font-size:24px}
+.ai h2{font-size:21px}
+.ai h3{font-size:18px}
+
+.ai p{margin:9px 0}
+
+.ai strong{font-weight:800;color:#123b32}
+
+.ai ul,.ai ol{
+padding-left:25px;
+margin:10px 0;
+}
+
+.ai li{margin:6px 0}
+
+.ai blockquote{
+border-left:4px solid #d6a84f;
+padding:8px 12px;
+margin:12px 0;
+background:#f1f5f9;
+border-radius:5px;
+}
+
+.ai hr{
+border:0;
+border-top:1px solid #cbd5e1;
+margin:16px 0;
+}
+
+.ai a{
+color:#087a53;
+text-decoration:underline;
+overflow-wrap:anywhere;
+}
+
+.ai table{
+width:100%;
+border-collapse:collapse;
+margin:14px 0;
+font-size:14px;
+display:block;
+overflow-x:auto;
+}
+
+.ai th,.ai td{
+border:1px solid #cbd5e1;
+padding:10px;
+text-align:left;
+min-width:100px;
+}
+
+.ai th{
+background:#123b32;
+color:white;
+font-weight:bold;
+}
+
+.ai tr:nth-child(even){background:#f1f5f9}
+
+.ai pre{
+background:#111827;
+color:#e5e7eb;
+padding:14px;
+border-radius:9px;
+overflow-x:auto;
+white-space:pre;
+font-size:13px;
+}
+
+.ai code{
+background:#e2e8f0;
+color:#9f1239;
+padding:2px 5px;
+border-radius:4px;
+font-size:.9em;
+}
+
+.ai pre code{
+background:transparent;
+color:inherit;
+padding:0;
+}
+
+.ai img{
+max-width:100%;
+height:auto;
+border-radius:8px;
+}
+
+.ai>*:first-child{margin-top:0}
+.ai>*:last-child{margin-bottom:0}
+
+/* Input */
 
 .input-area{
 padding:12px;
@@ -106,6 +219,7 @@ max-width:700px;
 width:100%;
 margin:auto;
 padding-bottom:18px;
+flex-shrink:0;
 }
 
 input{
@@ -132,21 +246,20 @@ white-space:nowrap;
 
 #sendBtn:disabled{
 opacity:.5;
+cursor:not-allowed;
 }
 
-.typing{
-font-style:italic;
-color:#64748b;
+#errorInfo{
+font-size:12px;
+color:#fecaca;
+padding:0 12px;
+text-align:center;
 }
 
 @media(max-width:400px){
-#sendBtn{
-padding:13px 15px;
-font-size:14px;
-}
-.msg{
-max-width:92%;
-}
+header h1{font-size:23px}
+#sendBtn{padding:13px 15px;font-size:14px}
+.msg{max-width:94%;font-size:15px}
 }
 </style>
 </head>
@@ -165,7 +278,9 @@ max-width:92%;
 
 </header>
 
-<div id="chat"></div>
+<div id="chat" aria-live="polite"></div>
+
+<div id="errorInfo"></div>
 
 <div class="input-area">
 
@@ -183,89 +298,274 @@ Yes ♥️
 
 <script>
 
+"use strict";
+
 const WORKER_URL =
 "https://ai-summary-api.fsai45389.workers.dev";
 
-const WELCOME = `Karibu bro! Mimi ni Mwalimu AI. 🙏
+const WELCOME = `# Karibu bro! 🙏
+
+Mimi ni **Mwalimu AI**.
 
 Niambie unataka kujifunza nini leo.
 
-Unaweza kuniuliza kuhusu sayansi, teknolojia, vitabu, historia, mathematics, physics na masomo mengine.
+Unaweza kuniuliza kuhusu:
+
+- Sayansi na teknolojia
+- Mathematics na Physics
+- Historia na falsafa
+- Vitabu na elimu
+- Biblia na masomo ya kiroho
+- Artificial Intelligence
 
 Nitakufundisha hatua kwa hatua mpaka uelewe vizuri.
 
-Uko tayari? Tuanzie wapi?`;
+**Uko tayari? Tuanzie wapi?**`;
 
 let history = [];
+let isSending = false;
 
-try{
-history = JSON.parse(
-localStorage.getItem('mwalimu_history') || "[]"
-);
-}catch(e){
-history = [];
+const chatBox = document.getElementById("chat");
+const input = document.getElementById("input");
+const btn = document.getElementById("sendBtn");
+const errorInfo = document.getElementById("errorInfo");
+
+/* Configure Markdown */
+
+if(window.marked){
+
+marked.setOptions({
+gfm:true,
+breaks:true
+});
+
 }
 
-const chatBox = document.getElementById('chat');
+/* Load saved conversation */
+
+try{
+
+const saved = JSON.parse(
+localStorage.getItem("mwalimu_history") || "[]"
+);
+
+if(Array.isArray(saved)){
+history = saved.filter(m =>
+m &&
+(m.role === "user" || m.role === "assistant") &&
+typeof m.content === "string"
+);
+}
+
+}catch(e){
+
+history = [];
+
+}
 
 if(history.length === 0){
 
-addMsg(WELCOME,'ai');
+addMsg(WELCOME,"ai");
 
 }else{
 
 history.forEach(m=>{
+
 addMsg(
 m.content,
-m.role === 'user' ? 'me' : 'ai'
+m.role === "user" ? "me" : "ai"
 );
+
 });
 
 }
 
+/* Safe Markdown renderer */
+
+function renderMarkdown(content){
+
+const text = String(content || "");
+
+if(!window.marked || !window.DOMPurify){
+
+return escapeHTML(text);
+
+}
+
+try{
+
+const html = marked.parse(text,{
+gfm:true,
+breaks:true
+});
+
+return DOMPurify.sanitize(html,{
+USE_PROFILES:{html:true}
+});
+
+}catch(e){
+
+return escapeHTML(text);
+
+}
+
+}
+
+/* Escape HTML if Markdown libraries fail */
+
+function escapeHTML(text){
+
+return String(text).replace(/[&<>"']/g,char=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+}[char]));
+
+}
+
+/* Display messages */
+
+function addMsg(content,cls){
+
+const div = document.createElement("div");
+
+div.className = "msg " + cls;
+
+if(cls === "ai"){
+
+div.innerHTML = renderMarkdown(content);
+
+/* Open external links safely */
+
+div.querySelectorAll("a").forEach(a=>{
+
+a.target = "_blank";
+a.rel = "noopener noreferrer";
+
+});
+
+}else{
+
+div.textContent = content;
+
+}
+
+chatBox.appendChild(div);
+
+chatBox.scrollTop = chatBox.scrollHeight;
+
+return div;
+
+}
+
+/* Save conversation */
+
 function save(){
+
+try{
+
 localStorage.setItem(
-'mwalimu_history',
+"mwalimu_history",
 JSON.stringify(history)
 );
+
+}catch(e){
+
+console.warn("Historia haikuweza kuhifadhiwa.");
+
 }
+
+}
+
+/* Clear chat */
 
 function clearChat(){
 
-if(confirm('Futa mazungumzo yote?')){
+if(!confirm("Futa mazungumzo yote?"))return;
 
-localStorage.removeItem('mwalimu_history');
+history = [];
 
-history=[];
+localStorage.removeItem("mwalimu_history");
 
-chatBox.innerHTML='';
+chatBox.innerHTML = "";
 
-addMsg(WELCOME,'ai');
+errorInfo.textContent = "";
+
+addMsg(WELCOME,"ai");
 
 }
 
-}
+/* Enter to send */
 
-document.getElementById('input')
-.addEventListener('keydown',e=>{
+input.addEventListener("keydown",e=>{
 
-if(e.key==='Enter'){
+if(e.key === "Enter" && !e.shiftKey){
+
+e.preventDefault();
+
 send();
+
 }
 
 });
 
+/* Error messages */
+
+function friendlyError(error){
+
+const status = error.status;
+
+if(status === 400){
+return "Ombi lako halijakubaliwa. Jaribu kuandika swali upya.";
+}
+
+if(status === 401 || status === 403){
+return "Kuna tatizo la ruhusa ya API. Angalia mipangilio ya API key kwenye Cloudflare Worker.";
+}
+
+if(status === 404){
+return "Huduma ya AI haijapatikana. Angalia URL ya Cloudflare Worker au model inayotumika.";
+}
+
+if(status === 429){
+return "Watumiaji wengi wanatumia AI kwa wakati mmoja au kiwango cha API kimefikiwa. Tafadhali subiri kidogo ujaribu tena.";
+}
+
+if(status >= 500){
+return "Seva ya AI ina tatizo kwa sasa. Tafadhali jaribu tena baada ya muda mfupi.";
+}
+
+if(error.name === "AbortError"){
+return "AI imechelewa kujibu. Angalia mtandao wako kisha ujaribu tena.";
+}
+
+if(!navigator.onLine){
+return "Hakuna muunganisho wa intaneti. Tafadhali washa intaneti.";
+}
+
+return "Imeshindikana kuwasiliana na AI. Jaribu tena baada ya muda mfupi.";
+
+}
+
+/* Send message */
+
 async function send(){
 
-const inp=document.getElementById('input');
+if(isSending)return;
 
-const text=inp.value.trim();
+const text = input.value.trim();
 
 if(!text)return;
 
-inp.value='';
+errorInfo.textContent = "";
 
-addMsg(text,'me');
+input.value = "";
+
+addMsg(text,"me");
 
 history.push({
 role:"user",
@@ -274,43 +574,101 @@ content:text
 
 save();
 
-const typing=addMsg(
-'Mwalimu AI anafikiria... ✍️',
-'ai'
+/* Limit conversation context */
+
+const messages = history.slice(-30);
+
+const typing = addMsg(
+"Mwalimu AI anafikiria... ✍️",
+"ai"
 );
 
-typing.classList.add('typing');
+typing.classList.add("typing");
 
-const btn=document.getElementById('sendBtn');
+isSending = true;
 
-btn.disabled=true;
+btn.disabled = true;
+btn.innerText = "Inafikiria...";
 
-btn.innerText='Inafikiria...';
+let controller = new AbortController();
+
+const timeout = setTimeout(()=>{
+controller.abort();
+},60000);
 
 try{
 
-const r=await fetch(WORKER_URL,{
-method:'POST',
+const response = await fetch(WORKER_URL,{
+
+method:"POST",
+
 headers:{
-'Content-Type':'application/json'
+"Content-Type":"application/json"
 },
+
 body:JSON.stringify({
-messages:history
-})
+messages:messages
+}),
+
+signal:controller.signal
+
 });
 
-if(!r.ok){
-throw new Error('Server error: '+r.status);
+/* Read response */
+
+const raw = await response.text();
+
+let data;
+
+try{
+
+data = JSON.parse(raw);
+
+}catch(e){
+
+throw new Error("Server imerudisha jibu lisilo la JSON.");
+
 }
 
-const d=await r.json();
+/* Check HTTP errors */
+
+if(!response.ok){
+
+const err = new Error(
+data.error || "HTTP error"
+);
+
+err.status = response.status;
+
+throw err;
+
+}
+
+/* Check API errors */
+
+if(data.error){
+
+throw new Error(data.error);
+
+}
+
+/* Get AI reply */
+
+const reply = data.reply;
+
+if(typeof reply !== "string" || !reply.trim()){
+
+throw new Error(
+"AI haikurudisha jibu. Angalia majibu ya Cloudflare Worker."
+);
+
+}
+
+/* Display answer */
 
 typing.remove();
 
-const reply=d.reply || d.error ||
-'Samahani, jaribu tena.';
-
-addMsg(reply,'ai');
+addMsg(reply,"ai");
 
 history.push({
 role:"assistant",
@@ -319,38 +677,56 @@ content:reply
 
 save();
 
-}catch(e){
+}catch(error){
 
 typing.remove();
 
+console.error("Mwalimu AI error:",error);
+
 addMsg(
-'Pole, kuna tatizo la kuwasiliana na eAI. Hakikisha Cloudflare Worker na GROQ_API_KEY vinafanya kazi.',
-'ai'
+"⚠️ **Samahani, Mwalimu AI amepata hitilafu.**\n\n" +
+friendlyError(error) +
+"\n\nTafadhali jaribu tena.",
+"ai"
 );
 
-}
+/* Show technical details for debugging */
 
-btn.disabled=false;
+if(error.status){
 
-btn.innerText='Yes ♥️';
+errorInfo.textContent =
+"HTTP Status: " + error.status;
 
-}
+}else{
 
-function addMsg(t,cls){
-
-const div=document.createElement('div');
-
-div.className='msg '+cls;
-
-div.textContent=t;
-
-chatBox.appendChild(div);
-
-chatBox.scrollTop=chatBox.scrollHeight;
-
-return div;
+errorInfo.textContent =
+"Angalia Cloudflare Worker na API connection.";
 
 }
+
+}finally{
+
+clearTimeout(timeout);
+
+isSending = false;
+
+btn.disabled = false;
+
+btn.innerText = "Yes ♥️";
+
+input.focus();
+
+}
+
+}
+
+/* Restore input focus */
+
+window.addEventListener("online",()=>{
+
+errorInfo.textContent = "";
+
+});
 
 </script>
 
