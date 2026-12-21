@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b32">
 <title>Maarifa Bure | Maktaba ya Kikristo</title>
+
 <style>
 :root{--green:#123b32;--gold:#d6a84f;--bg:#f4f7f5}
 *{box-sizing:border-box}
@@ -35,6 +37,7 @@ h3{color:var(--green);font-size:18px;margin:8px 0}
 .book .btn{margin-top:8px}
 #empty{text-align:center;padding:25px;display:none}
 .pages{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px;flex-wrap:wrap}
+.pages button{width:auto}
 .notice{background:#e8f0ea;border-left:4px solid var(--gold);padding:14px;line-height:1.6;font-size:13px;margin:28px 0}
 footer{background:var(--green);color:white;text-align:center;padding:24px;font-size:13px;line-height:1.8}
 #readerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;padding:12px}
@@ -44,9 +47,14 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 #readerHead button{width:auto;background:var(--gold);color:var(--green);padding:8px 12px}
 #readerFrame{flex:1;width:100%;border:0;background:#eee}
 #readerNote{padding:12px;text-align:center;font-size:14px;line-height:1.6}
-@media(max-width:600px){header h1{font-size:30px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+header h1{font-size:30px}
+.controls{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -56,6 +64,7 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 </header>
 
 <main>
+
 <section class="intro">
 <h2>Karibu kwenye Maktaba Yetu</h2>
 <p>Tafuta kitabu kwa jina. Unaweza kusoma online au kupakua.</p>
@@ -94,12 +103,15 @@ footer{background:var(--green);color:white;text-align:center;padding:24px;font-s
 
 <div class="notice">
 <b>TAARIFA:</b>
-Vitabu vyote hapa vinapakuliwa moja kwa moja kutoka kwenye ghala letu. Ukipakia kitabu kipya, kinajitokeza hapa chenyewe. Unaweza kusoma PDF online, EPUB pakua na usome na app ya kusoma vitabu.
+Vitabu vinapatikana moja kwa moja kutoka kwenye ghala letu.
+Ukipakia kitabu kipya, kinajitokeza hapa chenyewe.
+Unaweza kusoma PDF online au kupakua PDF na EPUB.
 <br><br>
 <b>Jinsi ya kupakia kitabu:</b>
 Andika jina hivi kwenye Supabase:
 <b>Nguvu ya Maombi - Derek Prince - Maombi na kufunga.pdf</b>
 </div>
+
 </main>
 
 <footer>
@@ -169,28 +181,30 @@ category = found || capWords(rawCat);
 }
 
 if(!filename.includes(" - ")){
-title = clean.replace(/[_]+/g," ").trim();
-title = capWords(title);
+title = capWords(clean.replace(/[_]+/g," ").trim());
 }else{
 title = capWords(title);
 }
 
-return { title, author, category };
+return {title,author,category};
 }
 
 function getFileType(filename){
-if(filename.toLowerCase().endsWith(".epub")) return "EPUB";
-return "PDF";
+return filename.toLowerCase().endsWith(".epub") ? "EPUB" : "PDF";
 }
 
 function copyNumber(){
 const num = $("mpesa").textContent.trim();
 
+if(navigator.clipboard && window.isSecureContext){
 navigator.clipboard.writeText(num).then(()=>{
 $("copyMsg").textContent = "Namba imekopiwa!";
 }).catch(()=>{
-$("copyMsg").textContent = num;
+$("copyMsg").textContent = "Namba ya M-Pesa: " + num;
 });
+}else{
+$("copyMsg").textContent = "Namba ya M-Pesa: " + num;
+}
 }
 
 async function loadBooks(){
@@ -198,23 +212,24 @@ try{
 const res = await fetch(
 `${SUPABASE_URL}/storage/v1/object/list/${BUCKET}`,
 {
-method: "POST",
-headers: {
-"apikey": SUPABASE_KEY,
-"Authorization": "Bearer " + SUPABASE_KEY,
-"Content-Type": "application/json"
+method:"POST",
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY,
+"Content-Type":"application/json"
 },
-body: JSON.stringify({
-prefix: "",
-limit: 100,
-offset: 0,
-sortBy: {
-column: "created_at",
-order: "desc"
-}
+body:JSON.stringify({
+prefix:"",
+limit:100,
+offset:0,
+sortBy:{column:"created_at",order:"desc"}
 })
 }
 );
+
+if(!res.ok){
+throw new Error("Supabase HTTP "+res.status);
+}
 
 const data = await res.json();
 
@@ -228,27 +243,27 @@ books = data.filter(f =>
 f.name &&
 (f.name.toLowerCase().endsWith(".pdf") ||
 f.name.toLowerCase().endsWith(".epub"))
-).map(f => {
+).map(f=>{
 const info = parseFile(f.name);
 
 return {
-title: info.title,
-author: info.author,
-category: info.category,
-description: "Soma online au pakua kitabu hiki kutoka ghala letu.",
-file: f.name,
-type: getFileType(f.name),
-size: f.metadata && f.metadata.size
-? (f.metadata.size/1024/1024).toFixed(1)+" MB"
-: ""
+title:info.title,
+author:info.author,
+category:info.category,
+description:"Soma online au pakua kitabu hiki kutoka ghala letu.",
+file:f.name,
+type:getFileType(f.name),
+size:f.metadata && f.metadata.size
+?(f.metadata.size/1024/1024).toFixed(1)+" MB":""
 };
 });
 
 applyFilter();
 
 }catch(e){
+console.error("Load books error:",e);
 $("count").textContent =
-"Imeshindwa kupakia. Angalia mtandao na ujaribu tena.";
+"Imeshindwa kupakia. Angalia mtandao na ruhusa za Supabase.";
 }
 }
 
@@ -256,14 +271,13 @@ function applyFilter(){
 const q = $("search").value.toLowerCase().trim();
 const cat = $("category").value;
 
-filtered = books.filter(b => {
+filtered = books.filter(b=>{
 const okQ = !q ||
 b.title.toLowerCase().includes(q) ||
 b.author.toLowerCase().includes(q) ||
 b.category.toLowerCase().includes(q);
 
 const okC = !cat || b.category === cat;
-
 return okQ && okC;
 });
 
@@ -271,24 +285,30 @@ page = 1;
 render();
 }
 
+/* URL ya kusoma kitabu online */
 function publicUrl(file){
 return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(file)}`;
+}
+
+/* URL ya kuomba kupakua faili */
+function downloadUrl(file){
+return publicUrl(file) + "?download";
 }
 
 function render(){
 const total = filtered.length;
 
 $("count").textContent = total === 0
-? "Hakuna kitabu kilichopatikana."
-: `Vitabu ${total} vimepatikana (PDF na EPUB)`;
+?"Hakuna kitabu kilichopatikana."
+:`Vitabu ${total} vimepatikana (PDF na EPUB)`;
 
 $("empty").style.display = total === 0 ? "block" : "none";
 
-const start = (page - 1) * pageSize;
-const items = filtered.slice(start, start + pageSize);
+const start = (page-1)*pageSize;
+const items = filtered.slice(start,start+pageSize);
 
-$("books").innerHTML = items.map((b, idx) => {
-const globalIdx = start + idx;
+$("books").innerHTML = items.map((b,idx)=>{
+const globalIdx = start+idx;
 
 return `
 <div class="book">
@@ -298,39 +318,43 @@ return `
 <div class="author">Na ${b.author}</div>
 <p>${b.description}</p>
 <div class="small">
-${b.size ? "Ukubwa: " + b.size + " • Aina: " + b.type : "Aina: " + b.type}
+${b.size ? "Ukubwa: "+b.size+" • Aina: "+b.type : "Aina: "+b.type}
 </div>
+
 <button class="btn btn-gold" onclick="openReader(${globalIdx})">
 📖 Soma Online
 </button>
-<a class="btn btn-outline" href="${publicUrl(b.file)}" target="_blank" rel="noopener">
+
+<a class="btn btn-outline"
+href="${downloadUrl(b.file)}"
+rel="noopener">
 ⬇️ Pakua Kitabu
 </a>
 </div>
 `;
 }).join("");
 
-const totalPages = Math.max(1, Math.ceil(total / pageSize));
+const totalPages = Math.max(1,Math.ceil(total/pageSize));
 
 $("pages").innerHTML = totalPages > 1
 ? `<button onclick="changePage(-1)">← Nyuma</button>
 <span>Ukurasa ${page} / ${totalPages}</span>
 <button onclick="changePage(1)">Mbele →</button>`
-: "";
+:"";
 }
 
 function changePage(d){
-const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-page = Math.min(Math.max(1, page + d), totalPages);
+const totalPages = Math.max(1,Math.ceil(filtered.length/pageSize));
+page = Math.min(Math.max(1,page+d),totalPages);
 render();
-window.scrollTo({top: 0, behavior: "smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function openReader(idx){
 const b = filtered[idx];
-if(!b) return;
+if(!b)return;
 
-$("readerTitle").textContent = b.title + " - " + b.type;
+$("readerTitle").textContent = b.title+" - "+b.type;
 $("readerModal").style.display = "block";
 document.body.style.overflow = "hidden";
 
@@ -340,14 +364,20 @@ $("readerFrame").style.display = "block";
 const pdfLink = publicUrl(b.file);
 
 $("readerFrame").src =
-"https://docs.google.com/viewer?url=" +
-encodeURIComponent(pdfLink) + "&embedded=true";
+"https://docs.google.com/viewer?url="+
+encodeURIComponent(pdfLink)+"&embedded=true";
 
 $("readerNote").innerHTML =
 `Unasoma <b>${b.title}</b> online. Inapakia...
-Kama haifunguki baada ya sekunde 5,
-<a href="${pdfLink}" target="_blank">bonyeza hapa kufungua kwenye tab mpya</a>
-au pakua.`;
+<br><br>
+Kama haifunguki, 
+<a href="${pdfLink}" target="_blank" rel="noopener">
+bonyeza hapa kufungua PDF
+</a>.
+<br>
+<a href="${downloadUrl(b.file)}">
+Pakua kitabu hiki
+</a>.`;
 
 }else{
 
@@ -361,7 +391,8 @@ $("readerNote").innerHTML =
 2. Fungua na app ya
 <b>Google Play Books / ReadEra / Lithium</b>
 <br><br>
-<a class="btn" href="${publicUrl(b.file)}" target="_blank"
+<a class="btn"
+href="${downloadUrl(b.file)}"
 style="display:inline-block;width:auto;padding:12px 20px">
 ⬇️ Pakua EPUB Sasa
 </a>`;
@@ -374,20 +405,28 @@ $("readerFrame").src = "";
 document.body.style.overflow = "";
 }
 
-$("search").addEventListener("input", applyFilter);
-$("category").addEventListener("change", applyFilter);
+$("search").addEventListener("input",applyFilter);
+$("category").addEventListener("change",applyFilter);
 $("year").textContent = new Date().getFullYear();
+
+$("readerModal").addEventListener("click",function(e){
+if(e.target === this) closeReader();
+});
+
+document.addEventListener("keydown",function(e){
+if(e.key === "Escape") closeReader();
+});
 
 loadBooks();
 </script>
 
-<!-- AI SUMMARY: IMEBAKI JUU KULIA -->
+<!-- AI SUMMARY -->
 <a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html"
 style="position:fixed;top:15px;right:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">
 AI Summary
 </a>
 
-<!-- CHAT: IMEBAKI CHINI KULIA -->
+<!-- CHAT -->
 <a href="chat.html"
 style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">
 💬 Ingia Chat
