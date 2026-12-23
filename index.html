@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -285,12 +284,10 @@ page = 1;
 render();
 }
 
-/* URL ya kusoma kitabu online */
 function publicUrl(file){
 return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${encodeURIComponent(file)}`;
 }
 
-/* URL ya kuomba kupakua faili */
 function downloadUrl(file){
 return publicUrl(file) + "?download";
 }
@@ -420,13 +417,13 @@ if(e.key === "Escape") closeReader();
 loadBooks();
 </script>
 
-<!-- Online STUDYING-->
+<!-- Online STUDYING: JUU KUSHOTO -->
 <a href="https://fsai45389-netizen.github.io/maarifabure.github.io/ai_summary.html"
-style="position:fixed;top:15px;right:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">
+style="position:fixed;top:15px;left:15px;background:#000;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;z-index:999">
 Online Studying
 </a>
 
-<!-- CHAT -->
+<!-- CHAT: CHINI KULIA -->
 <a href="chat.html"
 style="position:fixed;bottom:20px;right:20px;background:#123b32;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999">
 💬 Ingia Chat
