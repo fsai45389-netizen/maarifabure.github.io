@@ -1,58 +1,935 @@
+
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maarifa Bure Chat</title><style>
-*{box-sizing:border-box}body{margin:0;font:15px Arial;background:#f0f2f5}
-header{background:#123b32;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:10;height:55px}
-#login{padding:20px;background:#fff;margin:75px 20px 20px;border-radius:12px;text-align:center}
-#login input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-#login button{width:100%;padding:13px;background:#123b32;color:#fff;border:0;border-radius:8px;font-weight:bold;margin-top:8px}
-#login .ghost{background:#fff;color:#123b32;border:2px solid #123b32}
-#chat{display:none;padding-top:55px;padding-bottom:75px}
-#msgs{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:300px}
-.msg{background:#fff;padding:9px 12px;border-radius:12px;max-width:85%;align-self:flex-start;box-shadow:0 1px 2px #0001}
-.msg.me{background:#d6a84f;align-self:flex-end}
-.msg b{font-size:12px;color:#123b32}.msg p{margin:4px 0}.msg small{font-size:10px;color:#666}
-#box{display:flex;gap:8px;padding:10px;background:#fff;position:fixed;bottom:0;left:0;right:0;border-top:1px solid #ddd;z-index:10}
-#box input{flex:1;padding:13px;border:1px solid #ddd;border-radius:20px}
-#box button{background:#123b32;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex-shrink:0}
-</style></head><body>
-<header><div><b>💬 Maarifa Bure Chat</b><br><span style="font-size:12px;color:#a7d8c5">Group ya Wote</span></div><span onclick="logout()" style="cursor:pointer;padding:8px">Toka</span></header>
-<div id="login"><h2>Karibu Maarifa Bure Chat</h2><p style="color:#666">Toa maoni yako kuhusu Maarifa Bure.</p>
-<input id="myName" placeholder="Jina lako..."><input id="myPhone" placeholder="Namba ya simu (hiari)"><input id="myPass" type="password" placeholder="Password (hiari)">
-<button onclick="join(false)">Ingia Kama Mgeni - Jina Tu</button>
-<button class="ghost" onclick="join(true)">Jisajili - Namba + Password</button><p id="err" style="color:red"></p></div>
-<div id="chat"><div id="msgs"><p style="text-align:center;color:#888">Hakuna ujumbe bado - Kuwa wa kwanza kuandika 👇</p></div></div>
-<div id="box" style="display:none"><input id="txt" placeholder="Andika ujumbe..."><button onclick="send()">➤</button></div>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Maarifa Bure | Community</title>
+
+<style>
+:root{
+--bg:#000;
+--panel:#080d0b;
+--border:#202a25;
+--green:#176b50;
+--gold:#d6a84f;
+--text:#e7eee9;
+--muted:#84948a;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:65px;
+background:rgba(0,0,0,.94);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 18px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+}
+
+.logo{
+width:39px;
+height:39px;
+background:var(--green);
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:20px;
+}
+
+.brand h2{
+font-size:17px;
+margin:0;
+}
+
+.brand small{
+color:var(--muted);
+font-size:11px;
+}
+
+.logout{
+border:1px solid var(--border);
+background:#111;
+color:#ddd;
+padding:9px 14px;
+border-radius:22px;
+cursor:pointer;
+}
+
+/* MAIN */
+
+.container{
+max-width:650px;
+margin:auto;
+padding-top:65px;
+border-left:1px solid var(--border);
+border-right:1px solid var(--border);
+min-height:100vh;
+}
+
+.page-title{
+padding:19px 17px;
+border-bottom:1px solid var(--border);
+}
+
+.page-title h2{
+margin:0;
+font-size:21px;
+}
+
+.page-title p{
+color:var(--muted);
+font-size:13px;
+margin:7px 0 0;
+}
+
+/* LOGIN */
+
+#login{
+margin:35px 18px;
+padding:28px 20px;
+background:#0b1510;
+border:1px solid var(--border);
+border-radius:18px;
+text-align:center;
+}
+
+.login-logo{
+width:65px;
+height:65px;
+border-radius:50%;
+background:var(--green);
+margin:0 auto 18px;
+display:grid;
+place-items:center;
+font-size:30px;
+}
+
+#login h2{
+font-size:23px;
+}
+
+#login p{
+color:var(--muted);
+line-height:1.6;
+font-size:14px;
+}
+
+#login input{
+width:100%;
+padding:15px;
+margin:8px 0;
+background:#000;
+border:1px solid #29352e;
+border-radius:10px;
+color:white;
+outline:none;
+font-size:15px;
+}
+
+#login input:focus{
+border-color:var(--gold);
+}
+
+.join-btn{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:30px;
+background:var(--green);
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+
+#err{
+color:#ff7777!important;
+}
+
+/* COMPOSER */
+
+.composer{
+display:flex;
+gap:12px;
+padding:18px;
+border-bottom:8px solid #101511;
+}
+
+.avatar{
+width:43px;
+height:43px;
+flex-shrink:0;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:17px;
+font-weight:bold;
+background:var(--green);
+color:white;
+}
+
+.compose-area{
+flex:1;
+min-width:0;
+}
+
+.compose-area textarea{
+width:100%;
+min-height:75px;
+resize:none;
+background:transparent;
+border:0;
+outline:none;
+color:white;
+font-family:inherit;
+font-size:17px;
+padding:10px 0;
+}
+
+.compose-area textarea::placeholder{
+color:#758078;
+}
+
+.compose-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-top:1px solid var(--border);
+padding-top:12px;
+}
+
+.compose-bottom small{
+color:var(--muted);
+font-size:11px;
+}
+
+.send-btn{
+background:var(--green);
+color:white;
+border:0;
+border-radius:25px;
+padding:11px 23px;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
+}
+
+.send-btn:disabled{
+opacity:.5;
+}
+
+/* FEED */
+
+#msgs{
+display:flex;
+flex-direction:column;
+}
+
+.msg{
+display:flex;
+gap:12px;
+padding:17px;
+border-bottom:1px solid var(--border);
+transition:background .2s;
+}
+
+.msg:hover{
+background:#080e0a;
+}
+
+.msg-content{
+flex:1;
+min-width:0;
+}
+
+.msg-top{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:6px;
+margin-bottom:7px;
+}
+
+.msg-name{
+font-weight:bold;
+font-size:14px;
+color:#f2f6f3;
+}
+
+.verified{
+color:#d6a84f;
+font-size:13px;
+}
+
+.msg-time{
+font-size:12px;
+color:var(--muted);
+}
+
+.msg-text{
+font-size:15px;
+line-height:1.65;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+color:#e0e8e2;
+margin:0;
+}
+
+.msg-actions{
+display:flex;
+justify-content:space-between;
+max-width:260px;
+margin-top:13px;
+color:#78877d;
+font-size:12px;
+}
+
+.msg-actions span{
+cursor:pointer;
+}
+
+.msg-actions span:hover{
+color:var(--gold);
+}
+
+/* STATUS */
+
+.status{
+padding:13px 17px;
+color:var(--muted);
+font-size:12px;
+border-bottom:1px solid var(--border);
+text-align:center;
+}
+
+.online-dot{
+display:inline-block;
+width:7px;
+height:7px;
+background:#39c982;
+border-radius:50%;
+margin-right:5px;
+}
+
+/* EMPTY */
+
+.empty{
+text-align:center;
+padding:55px 20px;
+color:var(--muted);
+}
+
+.empty-icon{
+font-size:40px;
+margin-bottom:12px;
+}
+
+.empty h3{
+color:white;
+}
+
+/* BOTTOM */
+
+.bottom-note{
+text-align:center;
+padding:22px;
+color:#65746a;
+font-size:11px;
+border-top:1px solid var(--border);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.container{
+width:100%;
+border:0;
+}
+
+header{
+padding:0 13px;
+}
+
+.brand h2{
+font-size:15px;
+}
+
+.page-title{
+padding:17px;
+}
+
+.composer{
+padding:14px 12px;
+}
+
+.msg{
+padding:15px 12px;
+}
+
+.msg-text{
+font-size:14px;
+}
+
+#login{
+margin:25px 12px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+<div class="logo">📚</div>
+<div>
+<h2>Maarifa Bure</h2>
+<small>Community Network</small>
+</div>
+</div>
+
+<button class="logout" onclick="logout()" id="logoutBtn"
+style="display:none">
+Toka ↗
+</button>
+
+</header>
+
+<div class="container">
+
+<div class="page-title">
+<h2>Community</h2>
+<p>Jukwaa la maarifa, majadiliano na kujifunza pamoja.</p>
+</div>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<div class="login-logo">📚</div>
+
+<h2>Karibu Maarifa Bure</h2>
+
+<p>
+Jiunge na jamii yetu na shiriki mawazo,
+maarifa na uzoefu wako.
+</p>
+
+<input id="myName"
+type="text"
+maxlength="40"
+placeholder="Andika jina lako...">
+
+<button class="join-btn" onclick="join()">
+Ingia kwenye Community →
+</button>
+
+<p id="err"></p>
+
+</div>
+
+<!-- CHAT -->
+
+<div id="chat" style="display:none">
+
+<div class="status">
+<span class="online-dot"></span>
+Karibu kwenye mijadala ya Maarifa Bure
+</div>
+
+<!-- COMPOSER -->
+
+<div class="composer">
+
+<div class="avatar" id="myAvatar">M</div>
+
+<div class="compose-area">
+
+<textarea
+id="txt"
+maxlength="2000"
+placeholder="Una mawazo gani leo? Shiriki na jamii..."></textarea>
+
+<div class="compose-bottom">
+
+<small id="charCount">0 / 2000</small>
+
+<button class="send-btn"
+id="sendBtn"
+onclick="send()">
+Chapisha ↑
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- POSTS -->
+
+<div id="msgs">
+
+<div class="empty">
+<div class="empty-icon">💬</div>
+<h3>Karibu!</h3>
+Subiri ujumbe upakie...
+</div>
+
+</div>
+
+<div class="bottom-note">
+Maarifa Bure Community © <span id="year"></span>
+<br>
+Jifunze. Shiriki. Ongeza maarifa.
+</div>
+
+</div>
+
+</div>
+
 <script>
-const URL="https://vhrzbtdjskazddvzixqo.supabase.co/rest/v1/messages";
-const KEY="sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
-let me=localStorage.getItem("mb_name")||"";
-if(me){showChat();}
-function join(isReg){
-let n=document.getElementById("myName").value.trim();
-let p=document.getElementById("myPhone").value.trim();
-let pw=document.getElementById("myPass").value.trim();
-if(!n){document.getElementById("err").innerText="Weka jina kwanza";return;}
-if(isReg && (!p||!pw)){document.getElementById("err").innerText="Kwa kujisajili weka namba na password";return;}
-localStorage.setItem("mb_name",n);me=n;showChat();}
-function showChat(){document.getElementById("login").style.display="none";document.getElementById("chat").style.display="block";document.getElementById("box").style.display="flex";load();setInterval(load,2000);}
-function logout(){localStorage.removeItem("mb_name");location.reload();}
-async function load(){
-try{
-let r=await fetch(URL+"?order=created_at.asc&limit=100",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
-let data=await r.json();
-if(data.length===0)return;
-document.getElementById("msgs").innerHTML="";
-data.forEach(addMsg);
-window.scrollTo(0,document.body.scrollHeight);
-}catch(e){}}
-function addMsg(m){let d=document.createElement("div");d.className="msg"+(m.name===me?" me":"");d.innerHTML=`<b>${m.name}</b><p>${escapeHtml(m.message||"")}</p><small>${m.created_at?new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):""}</small>`;document.getElementById("msgs").appendChild(d);}
-function escapeHtml(s){return String(s).replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-async function send(){
-let i=document.getElementById("txt");let t=i.value.trim();if(!t)return;i.value="";
-try{
-let r=await fetch(URL,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({name:me,message:t})});
-if(!r.ok){alert("Imegoma kutuma: "+r.status);return;}
+
+/* SUPABASE CONFIG */
+
+const URL =
+"https://vhrzbtdjskazddvzixqo.supabase.co/rest/v1/messages";
+
+const KEY =
+"sb_publishable_1WUBPtDEnSRV2GK6Nk7E8g_DjKWWEYd";
+
+let me = localStorage.getItem("mb_name") || "";
+
+let timer = null;
+let lastSignature = "";
+let loading = false;
+let sending = false;
+
+/* ELEMENTS */
+
+const $ = id => document.getElementById(id);
+
+/* AVATAR */
+
+function initial(name){
+return (name.trim()[0] || "M").toUpperCase();
+}
+
+function avatarColor(name){
+const colors = [
+"#176b50",
+"#245b83",
+"#73518c",
+"#8b6330",
+"#a34f55",
+"#426b76"
+];
+
+let n = 0;
+
+for(let i=0;i<name.length;i++){
+n += name.charCodeAt(i);
+}
+
+return colors[n % colors.length];
+}
+
+/* LOGIN */
+
+function join(){
+
+let n = $("myName").value.trim();
+
+if(!n){
+$("err").textContent = "Tafadhali andika jina lako kwanza.";
+return;
+}
+
+me = n;
+
+localStorage.setItem("mb_name",me);
+
+showChat();
+}
+
+/* SHOW CHAT */
+
+function showChat(){
+
+$("login").style.display = "none";
+$("chat").style.display = "block";
+$("logoutBtn").style.display = "block";
+
+$("myAvatar").textContent = initial(me);
+$("myAvatar").style.background = avatarColor(me);
+
 load();
-}catch(e){alert("Kuna tatizo la mtandao");}}
-document.getElementById("txt").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
-</script></body></html>
+
+if(timer) clearInterval(timer);
+
+timer = setInterval(load,5000);
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+if(!confirm("Unataka kutoka kwenye Community?")) return;
+
+localStorage.removeItem("mb_name");
+
+if(timer) clearInterval(timer);
+
+location.reload();
+
+}
+
+/* ESCAPE HTML */
+
+function escapeHtml(s){
+
+return String(s).replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c];
+});
+
+}
+
+/* FORMAT TIME */
+
+function formatTime(date){
+
+if(!date) return "";
+
+return new Date(date).toLocaleString("sw-TZ",{
+day:"numeric",
+month:"short",
+hour:"2-digit",
+minute:"2-digit"
+});
+
+}
+
+/* LOAD MESSAGES */
+
+async function load(){
+
+if(loading) return;
+
+loading = true;
+
+try{
+
+let r = await fetch(
+URL+"?select=name,message,created_at&order=created_at.desc&limit=100",
+{
+headers:{
+apikey:KEY,
+Authorization:"Bearer "+KEY
+}
+}
+);
+
+if(!r.ok) throw new Error("HTTP "+r.status);
+
+let data = await r.json();
+
+if(!Array.isArray(data)) throw new Error("Invalid data");
+
+const signature = JSON.stringify(data);
+
+if(signature !== lastSignature){
+
+lastSignature = signature;
+
+renderMessages(data);
+
+}
+
+}catch(e){
+
+console.error("Load error:",e);
+
+$("msgs").dataset.error = "true";
+
+}finally{
+
+loading = false;
+
+}
+
+}
+
+/* RENDER FEED */
+
+function renderMessages(data){
+
+const box = $("msgs");
+
+const wasNearBottom =
+window.innerHeight + window.scrollY >=
+document.body.scrollHeight - 150;
+
+if(data.length === 0){
+
+box.innerHTML = `
+<div class="empty">
+<div class="empty-icon">💬</div>
+<h3>Bado hakuna ujumbe</h3>
+Kuwa mtu wa kwanza kushiriki mawazo yako!
+</div>
+`;
+
+return;
+
+}
+
+box.innerHTML = "";
+
+data.slice().reverse().forEach(m=>{
+
+const item = document.createElement("article");
+
+item.className = "msg";
+
+const av = document.createElement("div");
+
+av.className = "avatar";
+av.textContent = initial(m.name || "M");
+av.style.background = avatarColor(m.name || "M");
+
+const content = document.createElement("div");
+
+content.className = "msg-content";
+
+const top = document.createElement("div");
+
+top.className = "msg-top";
+
+const name = document.createElement("span");
+
+name.className = "msg-name";
+name.textContent = m.name || "Mgeni";
+
+const time = document.createElement("span");
+
+time.className = "msg-time";
+time.textContent = "· " + formatTime(m.created_at);
+
+top.append(name,time);
+
+const message = document.createElement("p");
+
+message.className = "msg-text";
+message.textContent = m.message || "";
+
+const actions = document.createElement("div");
+
+actions.className = "msg-actions";
+
+const comment = document.createElement("span");
+
+comment.textContent = "💬 Community";
+
+const share = document.createElement("span");
+
+share.textContent = "↗ Shiriki";
+
+share.onclick = async ()=>{
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+title:"Maarifa Bure Community",
+text:(m.name || "Mgeni")+": "+(m.message || "")
+});
+
+}catch(e){}
+
+}else{
+
+try{
+
+await navigator.clipboard.writeText(
+(m.name || "Mgeni")+": "+(m.message || "")
+);
+
+alert("Ujumbe umenakiliwa.");
+
+}catch(e){
+
+alert("Imeshindikana kunakili ujumbe.");
+
+}
+
+}
+
+};
+
+actions.append(comment,share);
+
+content.append(top,message,actions);
+
+item.append(av,content);
+
+box.appendChild(item);
+
+});
+
+if(wasNearBottom){
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+}
+
+/* CHARACTER COUNT */
+
+$("txt").addEventListener("input",function(){
+
+$("charCount").textContent =
+this.value.length+" / 2000";
+
+});
+
+/* SEND MESSAGE */
+
+async function send(){
+
+if(sending) return;
+
+let input = $("txt");
+
+let message = input.value.trim();
+
+if(!message) return;
+
+if(message.length > 2000) return;
+
+sending = true;
+
+$("sendBtn").disabled = true;
+$("sendBtn").textContent = "Inatuma...";
+
+try{
+
+let r = await fetch(URL,{
+
+method:"POST",
+
+headers:{
+apikey:KEY,
+Authorization:"Bearer "+KEY,
+"Content-Type":"application/json",
+Prefer:"return=minimal"
+},
+
+body:JSON.stringify({
+name:me,
+message:message
+})
+
+});
+
+if(!r.ok){
+
+throw new Error("HTTP "+r.status);
+
+}
+
+input.value = "";
+
+$("charCount").textContent = "0 / 2000";
+
+await load();
+
+}catch(e){
+
+alert("Imeshindikana kutuma ujumbe. Angalia mtandao na ruhusa za Supabase.");
+
+console.error(e);
+
+}finally{
+
+sending = false;
+
+$("sendBtn").disabled = false;
+$("sendBtn").textContent = "Chapisha ↑";
+
+input.focus();
+
+}
+
+}
+
+/* ENTER TO SEND */
+
+$("txt").addEventListener("keydown",function(e){
+
+if(e.key === "Enter" && !e.shiftKey){
+
+e.preventDefault();
+
+send();
+
+}
+
+});
+
+/* YEAR */
+
+$("year").textContent = new Date().getFullYear();
+
+/* START */
+
+if(me){
+
+showChat();
+
+}
+
+</script>
+
+</body>
+</html>
