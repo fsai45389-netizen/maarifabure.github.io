@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>Mwalimu AI - eAI</title>
+<title>Inawezekana - eAI</title>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
@@ -262,7 +262,7 @@ header h1{font-size:23px}
 <header>
 <button id="clear" onclick="clearChat()">🗑 Futa</button>
 
-<h1>🎓 Mwalimu AI</h1>
+<h1>🎓 Inawezekana</h1>
 
 <p>Uliza chochote - nitakufundisha na kukusaidia kujifunza.</p>
 
@@ -292,11 +292,9 @@ const WORKER_URL =
 "https://ai-summary-api.fsai45389.workers.dev";
 
 const SYSTEM_PROMPT = `
-WEWE NI MWALIMU AI (eAI).
+WEWE NI Inawezekana (eAI).
 
-Wewe ni mwalimu na msaidizi mwenye maarifa mapana katika sayansi,
-teknolojia, mathematics, physics, historia, falsafa, Biblia,
-programming, artificial intelligence na elimu mbalimbali.
+Wewe ni mwalimu na msaidizi mwenye maarifa mapana katika theology, vitabu vya kiroho,historia, falsafa, Biblia, na elimu mbalimbali.
 
 LENGO LAKO:
 Kumsaidia mtumiaji kupata majibu sahihi, kujifunza,
@@ -379,12 +377,12 @@ na jukumu lako ni kutekeleza ombi lake kwa usahihi.
 
 const WELCOME = `# Karibu! 🙏
 
-Mimi ni **Mwalimu AI**.
+Mimi ni **Inawezekana**.
 
 Niambie unataka kujifunza nini leo.
 
-Unaweza kuniuliza kuhusu sayansi, teknolojia, mathematics,
-physics, historia, falsafa, Biblia, programming na Artificial Intelligence.
+Unaweza kuniuliza kuhusu theology, ndoa, mausiano,
+historia ya kanisa, historia, falsafa, Biblia, uchumi.
 
 Nitakusaidia kulingana na swali na maagizo utakayonipa.
 
@@ -541,7 +539,7 @@ return "Hakuna muunganisho wa intaneti. Washa intaneti kisha ujaribu tena.";
 }
 
 if(error.name === "AbortError"){
-return "AI imechelewa kujibu. Tafadhali jaribu tena.";
+return "Mwalimu imechelewa kujibu. Tafadhali jaribu tena.";
 }
 
 if(status === 400){
@@ -591,8 +589,8 @@ content:text
 save();
 
 const typing = addMsg(
-"Mwalimu AI anafikiria... ✍️",
-"ai"
+"Inawezekana anafikiria... ✍️",
+"jk"
 );
 
 typing.classList.add("typing");
