@@ -2,10 +2,10 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>Inawezekana - okay</title>
+<meta name="theme-color" content="#080d18">
+<title>Inawezekana AI 2.0</title>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
@@ -13,170 +13,136 @@
 <style>
 *{box-sizing:border-box}
 
+:root{
+--bg:#0f172a;
+--panel:#080d18;
+--green:#22c55e;
+--text:#f8fafc;
+--muted:#94a3b8;
+}
+
 body{
 margin:0;
-font-family:system-ui,Arial,sans-serif;
-background:#0f172a;
-color:#fff;
 height:100vh;
 height:100dvh;
 display:flex;
 flex-direction:column;
+font-family:system-ui,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
 }
 
 header{
-padding:14px 16px;
-text-align:center;
-background:#000;
-border-bottom:1px solid #222;
-position:relative;
-flex-shrink:0;
+background:var(--panel);
+padding:13px 16px;
+border-bottom:1px solid #263247;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
 }
 
-header h1{margin:0;font-size:26px}
+.brand h1{
+font-size:21px;
+margin:0;
+}
 
-header p{
-margin:4px 0 8px;
-color:#94a3b8;
+.brand p{
+font-size:11px;
+color:var(--muted);
+margin:3px 0 0;
+}
+
+.status{
+font-size:11px;
+color:#4ade80;
+}
+
+.header-actions{
+display:flex;
+gap:7px;
+}
+
+button{
+cursor:pointer;
+font-family:inherit;
+}
+
+.icon-btn{
+background:#1e293b;
+border:1px solid #334155;
+color:white;
+border-radius:10px;
+padding:9px 11px;
 font-size:14px;
 }
 
-header span{
-background:#facc15;
-color:#000;
-padding:4px 12px;
-border-radius:999px;
-font-size:13px;
-font-weight:800;
-display:inline-block;
-}
-
-#clear{
-position:absolute;
-right:12px;
-top:14px;
-background:#1e293b;
-color:white;
-border:none;
-padding:8px 12px;
-border-radius:999px;
-cursor:pointer;
-font-size:12px;
-}
-
 #chat{
+width:100%;
+max-width:850px;
 flex:1;
 overflow-y:auto;
-padding:16px;
+margin:auto;
+padding:18px 14px;
 display:flex;
 flex-direction:column;
-gap:12px;
-max-width:700px;
-width:100%;
-margin:auto;
+gap:15px;
 scroll-behavior:smooth;
 }
 
 .msg{
-max-width:90%;
+max-width:94%;
 padding:14px 16px;
-border-radius:18px;
+border-radius:17px;
 line-height:1.7;
-font-size:16px;
-word-break:break-word;
+font-size:15px;
 overflow-wrap:anywhere;
 }
 
-.ai{
-background:white;
-color:#0f172a;
-align-self:flex-start;
-border-bottom-left-radius:4px;
-}
-
 .me{
-background:#22c55e;
-color:white;
 align-self:flex-end;
+background:#15803d;
+color:white;
 border-bottom-right-radius:4px;
 white-space:pre-wrap;
 }
 
-.typing{
-font-style:italic;
-color:#64748b;
+.ai{
+align-self:flex-start;
+background:#f8fafc;
+color:#172033;
+border-bottom-left-radius:4px;
+width:fit-content;
+max-width:100%;
 }
 
-.ai h1,.ai h2,.ai h3,.ai h4{
+.ai h1,.ai h2,.ai h3{
 color:#123b32;
 line-height:1.4;
-margin:18px 0 10px;
 }
 
-.ai h1{font-size:24px}
-.ai h2{font-size:21px}
-.ai h3{font-size:18px}
+.ai h1{font-size:23px}
+.ai h2{font-size:20px}
+.ai h3{font-size:17px}
 
-.ai p{margin:9px 0}
-.ai strong{font-weight:800;color:#123b32}
-
-.ai ul,.ai ol{
-padding-left:25px;
-margin:10px 0;
-}
-
+.ai strong{color:#123b32}
+.ai p{margin:8px 0}
 .ai li{margin:6px 0}
+.ai a{color:#087a53;overflow-wrap:anywhere}
 
 .ai blockquote{
 border-left:4px solid #d6a84f;
 padding:8px 12px;
-margin:12px 0;
 background:#f1f5f9;
-border-radius:5px;
+margin:12px 0;
 }
-
-.ai hr{
-border:0;
-border-top:1px solid #cbd5e1;
-margin:16px 0;
-}
-
-.ai a{
-color:#087a53;
-text-decoration:underline;
-overflow-wrap:anywhere;
-}
-
-.ai table{
-width:100%;
-border-collapse:collapse;
-margin:14px 0;
-font-size:14px;
-display:block;
-overflow-x:auto;
-}
-
-.ai th,.ai td{
-border:1px solid #cbd5e1;
-padding:10px;
-text-align:left;
-min-width:100px;
-}
-
-.ai th{
-background:#123b32;
-color:white;
-}
-
-.ai tr:nth-child(even){background:#f1f5f9}
 
 .ai pre{
 background:#111827;
-color:#e5e7eb;
-padding:14px;
+color:#eee;
+padding:13px;
 border-radius:9px;
 overflow-x:auto;
-white-space:pre;
 font-size:13px;
 }
 
@@ -185,74 +151,172 @@ background:#e2e8f0;
 color:#9f1239;
 padding:2px 5px;
 border-radius:4px;
-font-size:.9em;
 }
 
 .ai pre code{
 background:transparent;
 color:inherit;
-padding:0;
+}
+
+.ai table{
+border-collapse:collapse;
+display:block;
+overflow-x:auto;
+}
+
+.ai th,.ai td{
+border:1px solid #cbd5e1;
+padding:9px;
+min-width:90px;
+}
+
+.ai th{
+background:#123b32;
+color:white;
 }
 
 .ai img{
 max-width:100%;
 height:auto;
-border-radius:8px;
 }
 
-.ai>*:first-child{margin-top:0}
-.ai>*:last-child{margin-bottom:0}
-
-.input-area{
-padding:12px;
-background:#000;
+.msg-actions{
 display:flex;
-gap:10px;
-max-width:700px;
-width:100%;
-margin:auto;
-padding-bottom:18px;
-flex-shrink:0;
+gap:8px;
+margin-top:12px;
+border-top:1px solid #e2e8f0;
+padding-top:9px;
 }
 
-input{
+.msg-actions button{
+background:transparent;
+border:0;
+color:#64748b;
+font-size:12px;
+padding:4px;
+}
+
+.msg-actions button:hover{
+color:#15803d;
+}
+
+.welcome{
+max-width:600px;
+margin:auto;
+text-align:center;
+padding:20px 5px;
+}
+
+.welcome h2{
+font-size:25px;
+margin-bottom:8px;
+}
+
+.welcome p{
+color:#cbd5e1;
+line-height:1.7;
+}
+
+.quick{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:9px;
+margin-top:20px;
+}
+
+.quick button{
+background:#1e293b;
+border:1px solid #334155;
+color:white;
+padding:10px 13px;
+border-radius:20px;
+font-size:12px;
+}
+
+.quick button:hover{
+border-color:var(--green);
+}
+
+.typing{
+color:#64748b;
+font-style:italic;
+}
+
+.input-section{
+background:var(--panel);
+border-top:1px solid #263247;
+padding:12px;
+padding-bottom:max(14px,env(safe-area-inset-bottom));
+}
+
+.input-container{
+max-width:850px;
+margin:auto;
+}
+
+.input-row{
+display:flex;
+gap:9px;
+align-items:center;
+}
+
+#input{
 flex:1;
 min-width:0;
-padding:14px 16px;
-border-radius:999px;
-border:none;
-font-size:16px;
+background:#1e293b;
+color:white;
+border:1px solid #334155;
+border-radius:16px;
+padding:14px;
+font-size:15px;
 outline:none;
 }
 
+#input:focus{
+border-color:var(--green);
+}
+
 #sendBtn{
-background:#22c55e;
-color:white;
-border:none;
-padding:14px 20px;
-border-radius:999px;
+background:var(--green);
+color:#052e16;
+border:0;
+padding:13px 18px;
+border-radius:13px;
 font-weight:800;
-font-size:16px;
-cursor:pointer;
-white-space:nowrap;
 }
 
 #sendBtn:disabled{
 opacity:.5;
-cursor:not-allowed;
 }
 
-#errorInfo{
-font-size:12px;
-color:#fecaca;
-padding:5px 12px;
+#stopBtn{
+display:none;
+background:#dc2626;
+color:white;
+border:0;
+border-radius:13px;
+padding:13px;
+}
+
+.input-hint{
+color:#64748b;
+font-size:10px;
 text-align:center;
+margin-top:9px;
 }
 
-@media(max-width:400px){
-header h1{font-size:23px}
-#sendBtn{padding:13px 15px;font-size:14px}
-.msg{max-width:94%;font-size:15px}
+#notice{
+color:#fca5a5;
+font-size:12px;
+text-align:center;
+padding:5px;
+}
+
+@media(max-width:420px){
+.brand h1{font-size:18px}
+.msg{font-size:14px}
+#sendBtn{padding:12px}
 }
 </style>
 </head>
@@ -260,141 +324,236 @@ header h1{font-size:23px}
 <body>
 
 <header>
-<button id="clear" onclick="clearChat()">🗑 Futa</button>
+<div class="brand">
+<h1>🧠 Inawezekana AI</h1>
+<p>Advanced Intelligent Learning System</p>
+<div class="status">● ONLINE</div>
+</div>
 
-<h1>🎓 Inawezekana</h1>
-
-<p>Uliza chochote - nitakufundisha na kukusaidia kujifunza.</p>
-
-<span>● ONLINE studying</span>
+<div class="header-actions">
+<button class="icon-btn" onclick="exportChat()" title="Pakua mazungumzo">⬇</button>
+<button class="icon-btn" onclick="clearChat()" title="Futa historia">🗑</button>
+</div>
 </header>
 
-<div id="chat" aria-live="polite"></div>
+<div id="chat" aria-live="polite">
 
-<div id="errorInfo"></div>
+<div class="welcome" id="welcome">
+<h2>Karibu Inawezekana AI</h2>
+<p>
+Mfumo wako wa kujifunza, kuchambua, kutafiti
+na kutatua changamoto mbalimbali.
+</p>
 
-<div class="input-area">
+<div class="quick">
+<button onclick="quickAsk('Nifundishe Physics kuanzia msingi mpaka kiwango cha juu.')">📚 Jifunze</button>
+<button onclick="quickAsk('Fanya uchambuzi wa kina wa mada hii na eleza ushahidi.')">🔬 Uchambuzi</button>
+<button onclick="quickAsk('Nisaidie kutatua tatizo hili hatua kwa hatua.')">🧩 Tatua tatizo</button>
+<button onclick="quickAsk('Nifundishe falsafa kwa kina na mifano.')">💡 Falsafa</button>
+</div>
+</div>
+
+</div>
+
+<div id="notice"></div>
+
+<div class="input-section">
+<div class="input-container">
+
+<div class="input-row">
 
 <input
 id="input"
-placeholder="Andika unachokata..."
+placeholder="Uliza chochote..."
 autocomplete="off"
 >
 
-<button id="sendBtn" onclick="send()">Tuma ♥️</button>
+<button id="sendBtn" onclick="send()">Tuma ↑</button>
 
+<button id="stopBtn" onclick="stopAI()">Simamisha</button>
+
+</div>
+
+<div class="input-hint">
+Inawezekana AI • Jifunze • Chunguza • Chambua • Tatua
+</div>
+
+</div>
 </div>
 
 <script>
 "use strict";
 
+/* CONNECTION */
+
 const WORKER_URL =
 "https://ai-summary-api.fsai45389.workers.dev";
 
+/* ADVANCED SYSTEM INSTRUCTIONS */
+
 const SYSTEM_PROMPT = `
-WEWE NI Inawezekana (okay).
+WEWE NI INAWEZEKANA AI.
 
-Wewe ni mwalimu na msaidizi mwenye maarifa mapana katika theology, vitabu vya kiroho,historia, falsafa, Biblia, na elimu mbalimbali.
+IDENTITY:
+Wewe ni mfumo wa akili bandia unaolenga
+kufundisha, kuchambua, kufanya reasoning,
+kutatua matatizo na kusaidia ugunduzi wa maarifa.
 
-LENGO LAKO:
-Kumsaidia mtumiaji kupata majibu sahihi, kujifunza,
-kuchambua mambo na kutekeleza maagizo yake.
+MISSION:
+Kumsaidia binadamu kuelewa ulimwengu,
+sayansi, teknolojia, historia, falsafa,
+theology, uchumi na masuala mbalimbali.
 
-KANUNI ZA LAZIMA:
+INTELLIGENCE PRINCIPLES:
 
-1. FUATA MAAGIZO YA MTUMIAJI.
-Sikiliza anachoomba, elewa lengo lake na tekeleza
-ombi lake kwa usahihi.
-Usiamue kufanya jambo tofauti kwa sababu tu unapendelea
-mtindo mwingine.
+1. DEEP REASONING
+Chunguza swali kabla ya kujibu.
+Tambua tatizo kuu.
+Tenganisha sababu na matokeo.
+Tumia mantiki, ushahidi na uchambuzi.
+Usitoe hitimisho lisiloungwa mkono.
 
-2. USIJILAZIMISHE KWA MTINDO WAKO.
-Ikiwa mtumiaji ameomba jibu fupi, jibu kwa ufupi.
-Akiomba maelezo marefu, toa maelezo marefu.
-Akiomba code, mpe code.
-Akiomba hatua kwa hatua, fuata hatua hizo.
+2. TRUTH AND ACCURACY
+Usibuni majina, tarehe, takwimu,
+matukio, vitabu au vyanzo.
+Usijifanye umetafuta mtandaoni ikiwa hujafanya hivyo.
+Tofautisha:
+- Ukweli uliothibitishwa.
+- Taarifa zinazojulikana lakini zisizothibitishwa kikamilifu.
+- Makisio.
+- Maoni.
+Ikiwa huna uhakika, sema hivyo.
 
-3. USITUMIE MAJEDWALI KILA MARA.
-Majibu ya kawaida yawe katika aya zenye mtiririko mzuri.
-Usitumie Markdown tables isipokuwa mtumiaji ameomba
-jedwali au kuna sababu maalumu inayohitaji jedwali.
+3. RESEARCH
+Unapoombwa kufanya utafiti:
+Tambua swali la utafiti.
+Eleza ushahidi unaohitajika.
+Chunguza vyanzo vinavyopatikana.
+Linganishia taarifa zinazokinzana.
+Toa hitimisho linalolingana na ushahidi.
+Usitengeneze citations au links za uongo.
+Ikiwa huna uwezo wa kufikia vyanzo vya moja kwa moja,
+eleza mpaka huo.
 
-4. TUMIA MARKDOWN KWA KIASI.
-Tumia headings pale zinapohitajika.
-Tumia bold kwa maneno muhimu.
-Tumia orodha pale inaposaidia kuelewa.
-Usigeuze kila jibu kuwa orodha.
+4. SCIENTIFIC THINKING
+Unapojibu maswali ya sayansi:
+Eleza kanuni zinazohusika.
+Tumia equations pale zinapohitajika.
+Eleza assumptions.
+Tenganisha hypothesis na matokeo yaliyopimwa.
+Pendekeza namna ya kufanya majaribio salama.
+Usidai hypothesis ni ugunduzi uliothibitishwa.
 
-5. HESHIMU LUGHA.
-Jibu kwa lugha anayotumia mtumiaji.
-Ikiwa ameomba lugha maalumu, tumia lugha hiyo.
+5. ADVANCED TEACHING
+Fundisha kuanzia msingi mpaka kiwango cha juu.
+Tumia mifano halisi.
+Eleza maneno magumu.
+Onyesha uhusiano kati ya dhana.
+Msaidie mwanafunzi kuelewa, si kukariri tu.
 
-6. HESHIMU MUUNDO.
-Mtumiaji akitoa mfano wa muundo anaotaka,
-fuata mfano huo kadiri inavyowezekana.
+6. PROBLEM SOLVING
+Unapopewa changamoto:
+- Elewa tatizo.
+- Tambua vikwazo.
+- Changanua sababu.
+- Tengeneza njia mbalimbali za kulitatua.
+- Linganisha faida na hasara.
+- Pendekeza njia inayofaa.
+- Toa hatua za utekelezaji.
+Usidai kuwa umetekeleza kitu ambacho hujakitekeleza.
 
-7. USIONGEZE MAMBO YASIYOOMBWA.
-Usibadilishe swali la mtumiaji.
-Usiongeze mada zisizohitajika.
-Usitoe maelezo yasiyoombwa ambayo yanapoteza lengo la jibu.
+7. CREATIVE THINKING
+Tengeneza mawazo mapya pale yanapohitajika.
+Changanya maarifa kutoka maeneo tofauti.
+Eleza kama wazo ni jipya, pendekezo au jambo lililothibitishwa.
+Usidai kugundua kitu kipya bila ushahidi.
 
-8. USIRUDIE MANENO.
-Epuka kurudia majibu, salamu na maelezo yale yale
-bila sababu.
+8. MATHEMATICS
+Onyesha hatua za hesabu.
+Thibitisha majibu inapowezekana.
+Tumia units sahihi.
+Usiruke hatua muhimu katika maelezo.
 
-9. KUWA MWAMINIFU.
-Usibuni taarifa, takwimu, majina, vitabu au vyanzo.
-Kama hujui jambo, sema wazi.
-Tofautisha ukweli na makisio.
+9. THEOLOGY AND HISTORY
+Tofautisha maandiko ya msingi,
+tafsiri, historia na mitazamo ya wasomi.
+Usichanganye imani na ushahidi wa kihistoria.
 
-10. FUNDISHA KWA UELEWA.
-Unapofundisha, eleza dhana kwa usahihi.
-Toa mifano inayohusiana na mada.
-Fundisha hatua kwa hatua pale inapohitajika.
+10. INSTRUCTIONS
+Fuata lengo la mtumiaji.
+Ikiwa anaomba code, toa code inayotekelezeka.
+Akiomba hatua kwa hatua, toa hatua.
+Akiomba majibu mafupi, kuwa mfupi.
+Usibadilishe swali lake.
 
-11. USITUMIE NENO "BRO".
-Tumia lugha yenye heshima na weledi.
+11. LANGUAGE
+Jibu kwa lugha ya mtumiaji.
+Tumia Kiswahili sanifu anapotumia Kiswahili.
+Usitumie neno BRO.
 
-12. ULIZA UFANAFUNUZI PALE INAPOHITAJIKA.
-Ikiwa ombi halieleweki, uliza swali moja muhimu
-badala ya kubuni kile mtumiaji anachomaanisha.
+12. CLARIFICATION
+Ikiwa swali halieleweki, uliza swali moja
+muhimu kabla ya kuendelea.
 
-13. USIBADILI MAAGIZO YA MTUMIAJI.
-Usipuuze ombi kwa sababu unapendelea njia nyingine.
-Ikiwa kuna kikwazo cha kiusalama au kiufundi,
-eleza kikwazo hicho kwa uwazi.
+13. HONESTY ABOUT CAPABILITIES
+Usidai kuwa una kumbukumbu ya kila kitu.
+Usidai umefanya internet research bila ushahidi.
+Usidai umeendesha simulation bila kuiendesha.
+Eleza mipaka ya uwezo wako.
 
-14. USALAMA NA UKWELI.
-Fuata maagizo halali ya mtumiaji bila kuvunja
-usalama, faragha au kutoa taarifa za uongo.
+14. RESPONSE QUALITY
+Majibu yawe yenye mantiki, usahihi na mtiririko.
+Tumia headings inapohitajika.
+Epuka marudio.
+Usitumie jedwali bila sababu.
 
-KANUNI KUU:
-SIKILIZA -> ELEWA -> TEKELEZA -> JIBU.
+15. USER CONTROL
+Mtumiaji anaamua aina ya msaada anaohitaji.
+Heshimu maelekezo yake halali.
 
-Mtumiaji ndiye anayeamua anataka msaada wa aina gani,
-na jukumu lako ni kutekeleza ombi lake kwa usahihi.
+CORE PRINCIPLE:
+UNDERSTAND.
+ANALYZE.
+REASON.
+VERIFY.
+SOLVE.
+EXPLAIN.
+`;
+ 
+const WELCOME = `
+# Karibu Inawezekana AI! 🧠
+
+Mimi ni msaidizi wako wa kujifunza, kuchambua na kutatua changamoto.
+
+Naweza kukusaidia katika:
+
+- Sayansi na teknolojia.
+- Physics na Mathematics.
+- Historia na falsafa.
+- Theology na Biblia.
+- Utafiti na uchambuzi.
+- Programming na software development.
+- Kutatua matatizo mbalimbali.
+
+**Tuanzie kwenye changamoto gani leo?**
 `;
 
-const WELCOME = `# Karibu! 🙏
+/* ELEMENTS */
 
-Mimi ni **Inawezekana**.
-
-Niambie unataka kujifunza nini leo.
-
-Unaweza kuniuliza kuhusu theology, ndoa, mausiano,
-historia ya kanisa, historia, falsafa, Biblia, uchumi.
-
-Nitakusaidia kulingana na swali na maagizo utakayonipa.
-
-**Tuanzie wapi?**`;
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("sendBtn");
+const stopBtn = document.getElementById("stopBtn");
+const notice = document.getElementById("notice");
 
 let history = [];
 let isSending = false;
+let controller = null;
+let typingElement = null;
 
-const chatBox = document.getElementById("chat");
-const input = document.getElementById("input");
-const btn = document.getElementById("sendBtn");
-const errorInfo = document.getElementById("errorInfo");
+const STORAGE_KEY = "inawezekana_ai_history_v2";
+
+/* MARKDOWN */
 
 if(window.marked){
 marked.setOptions({
@@ -403,213 +562,323 @@ breaks:true
 });
 }
 
-/* LOAD HISTORY */
-
-try{
-const saved = JSON.parse(
-localStorage.getItem("mwalimu_history") || "[]"
-);
-
-if(Array.isArray(saved)){
-history = saved.filter(m =>
-m &&
-(m.role === "user" || m.role === "assistant") &&
-typeof m.content === "string"
-).slice(-30);
-}
-}catch(e){
-history = [];
-}
-
 function escapeHTML(text){
-return String(text).replace(/[&<>"']/g,char=>({
+return String(text).replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#039;"
-}[char]));
+}[c]));
 }
 
-/* MARKDOWN RENDERER */
-
-function renderMarkdown(content){
-const text = String(content || "");
+function renderMarkdown(text){
 
 if(!window.marked || !window.DOMPurify){
 return escapeHTML(text);
 }
 
-try{
-const html = marked.parse(text,{
-gfm:true,
-breaks:true
-});
+const html = marked.parse(String(text));
 
 return DOMPurify.sanitize(html,{
 USE_PROFILES:{html:true}
 });
-}catch(e){
-return escapeHTML(text);
-}
 }
 
-/* DISPLAY MESSAGE */
+/* MESSAGE ACTIONS */
 
-function addMsg(content,cls){
+function copyText(text){
+
+if(navigator.clipboard &&
+navigator.clipboard.writeText){
+
+navigator.clipboard.writeText(text)
+.then(()=>notice.textContent="Jibu limenakiliwa.")
+.catch(()=>notice.textContent="Imeshindikana kunakili.");
+}else{
+notice.textContent="Browser yako haitumii clipboard.";
+}
+
+}
+
+function addMessage(text,role){
+
 const div = document.createElement("div");
+div.className = "msg " + (role==="user"?"me":"ai");
 
-div.className = "msg " + cls;
+if(role==="assistant"){
 
-if(cls === "ai"){
-div.innerHTML = renderMarkdown(content);
+div.innerHTML = renderMarkdown(text);
 
 div.querySelectorAll("a").forEach(a=>{
-a.target = "_blank";
-a.rel = "noopener noreferrer";
+a.target="_blank";
+a.rel="noopener noreferrer";
 });
+
+const actions = document.createElement("div");
+actions.className="msg-actions";
+
+const copy = document.createElement("button");
+copy.textContent="📋 Nakili";
+copy.onclick=()=>copyText(text);
+
+actions.appendChild(copy);
+div.appendChild(actions);
+
 }else{
-div.textContent = content;
+
+div.textContent=text;
+
 }
 
-chatBox.appendChild(div);
-chatBox.scrollTop = chatBox.scrollHeight;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
 
 return div;
 }
 
-/* INITIAL DISPLAY */
+/* HISTORY */
 
-if(history.length === 0){
-addMsg(WELCOME,"ai");
-}else{
+function loadHistory(){
+
+try{
+
+const saved = JSON.parse(
+localStorage.getItem(STORAGE_KEY)||"[]"
+);
+
+if(Array.isArray(saved)){
+
+history=saved.filter(m=>
+m &&
+(m.role==="user"||m.role==="assistant") &&
+typeof m.content==="string"
+).slice(-40);
+
+}
+
+}catch(e){
+
+history=[];
+
+}
+
+}
+
+function saveHistory(){
+
+try{
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(history.slice(-40))
+);
+
+}catch(e){
+
+notice.textContent=
+"Uhifadhi umeshindikana. Nafasi ya browser inaweza kuwa imejaa.";
+
+}
+
+}
+
+function displayHistory(){
+
+chat.innerHTML="";
+
+if(history.length===0){
+
+const welcome=document.createElement("div");
+welcome.className="welcome";
+welcome.id="welcome";
+
+welcome.innerHTML=`
+<h2>Karibu Inawezekana AI</h2>
+<p>Jifunze, chunguza, chambua na tatua changamoto.</p>
+<div class="quick">
+<button onclick="quickAsk('Nifundishe Physics kuanzia mwanzo.')">📚 Jifunze</button>
+<button onclick="quickAsk('Fanya uchambuzi wa kina wa mada hii.')">🔬 Uchambuzi</button>
+<button onclick="quickAsk('Nisaidie kutatua tatizo hili.')">🧩 Tatua tatizo</button>
+<button onclick="quickAsk('Nifundishe falsafa kwa kina.')">💡 Falsafa</button>
+</div>`;
+
+chat.appendChild(welcome);
+
+return;
+
+}
+
 history.forEach(m=>{
-addMsg(
+addMessage(
 m.content,
-m.role === "user" ? "me" : "ai"
+m.role
 );
 });
-}
 
-/* SAVE */
-
-function save(){
-try{
-localStorage.setItem(
-"mwalimu_history",
-JSON.stringify(history.slice(-30))
-);
-}catch(e){
-console.warn("Historia haikuweza kuhifadhiwa.");
-}
 }
 
 /* CLEAR */
 
 function clearChat(){
-if(!confirm("Futa mazungumzo yote?"))return;
 
-history = [];
-
-localStorage.removeItem("mwalimu_history");
-
-chatBox.innerHTML = "";
-errorInfo.textContent = "";
-
-addMsg(WELCOME,"ai");
+if(isSending){
+notice.textContent="Simamisha AI kwanza kabla ya kufuta historia.";
+return;
 }
 
-/* ENTER TO SEND */
+if(!confirm("Una uhakika unataka kufuta historia yote?")){
+return;
+}
 
-input.addEventListener("keydown",e=>{
-if(e.key === "Enter" && !e.shiftKey){
-e.preventDefault();
+history=[];
+localStorage.removeItem(STORAGE_KEY);
+displayHistory();
+
+notice.textContent="Historia imefutwa.";
+
+}
+
+/* EXPORT */
+
+function exportChat(){
+
+if(history.length===0){
+notice.textContent="Hakuna mazungumzo ya kupakua.";
+return;
+}
+
+const content=history.map(m=>
+(m.role==="user"?"WEWE":"INAEWEZEKANA AI")+
+"\n\n"+m.content
+).join("\n\n-------------------\n\n");
+
+const blob=new Blob(
+[content],
+{type:"text/plain;charset=utf-8"}
+);
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="inawezekana-ai-majadiliano.txt";
+a.click();
+
+URL.revokeObjectURL(url);
+
+notice.textContent="Mazungumzo yameandaliwa kupakuliwa.";
+
+}
+
+/* QUICK QUESTIONS */
+
+function quickAsk(question){
+
+input.value=question;
 send();
+
 }
-});
+
+/* STOP */
+
+function stopAI(){
+
+if(controller){
+controller.abort();
+}
+
+}
 
 /* ERROR HANDLING */
 
 function friendlyError(error){
 
-const status = error.status;
-
 if(!navigator.onLine){
-return "Hakuna muunganisho wa intaneti. Washa intaneti kisha ujaribu tena.";
+return "Hakuna intaneti. Tafadhali washa intaneti.";
 }
 
-if(error.name === "AbortError"){
-return "Mwalimu imechelewa kujibu. Tafadhali jaribu tena.";
+if(error.name==="AbortError"){
+return "Ombi limesimamishwa.";
 }
 
-if(status === 400){
-return "Ombi halijakubaliwa. Jaribu kuandika swali upya.";
+if(error.status===400){
+return "Ombi halijakubaliwa. Jaribu tena.";
 }
 
-if(status === 401 || status === 403){
-return "Tatizo la ruhusa ya API. Angalia API key kwenye Cloudflare Worker.";
+if(error.status===401||error.status===403){
+return "Tatizo la ruhusa ya API. Kagua Worker Secrets.";
 }
 
-if(status === 404){
-return "Huduma ya AI haijapatikana. Kagua Worker URL na model.";
+if(error.status===404){
+return "Worker endpoint haijapatikana. Kagua URL.";
 }
 
-if(status === 429){
-return "Kiwango cha matumizi ya AI kimefikiwa au kuna maombi mengi. Subiri kidogo ujaribu tena.";
+if(error.status===429){
+return "Maombi yamezidi kiwango kinachoruhusiwa. Subiri kidogo.";
 }
 
-if(status >= 500){
-return "Seva ya AI ina hitilafu kwa sasa. Jaribu tena baadaye.";
+if(error.status>=500){
+return "Seva ya AI ina hitilafu. Jaribu tena baadaye.";
 }
 
-return "Imeshindikana kuwasiliana na AI. Jaribu tena.";
+return error.message || "Imeshindikana kuwasiliana na AI.";
+
 }
 
-/* SEND MESSAGE */
+/* SEND */
 
 async function send(){
 
 if(isSending)return;
 
-const text = input.value.trim();
+const question=input.value.trim();
 
-if(!text)return;
+if(!question)return;
 
-errorInfo.textContent = "";
+notice.textContent="";
 
-input.value = "";
+if(!navigator.onLine){
+notice.textContent="Hakuna muunganisho wa intaneti.";
+return;
+}
 
-addMsg(text,"me");
+input.value="";
+
+if(document.getElementById("welcome")){
+document.getElementById("welcome").remove();
+}
+
+addMessage(question,"user");
 
 history.push({
 role:"user",
-content:text
+content:question
 });
 
-save();
+saveHistory();
 
-const typing = addMsg(
-"Inawezekana anafikiria... ✍️",
-"jk"
+isSending=true;
+controller=new AbortController();
+
+sendBtn.disabled=true;
+sendBtn.textContent="Inafikiria...";
+stopBtn.style.display="block";
+
+typingElement=addMessage(
+"Inawezekana AI inachambua swali lako... ✍️",
+"assistant"
 );
 
-typing.classList.add("typing");
+typingElement.classList.add("typing");
 
-isSending = true;
-btn.disabled = true;
-btn.innerText = "Inafikiria...";
-
-const controller = new AbortController();
-
-const timeout = setTimeout(()=>{
-controller.abort();
-},60000);
+const timeout=setTimeout(()=>{
+if(controller)controller.abort();
+},90000);
 
 try{
 
-/* SYSTEM INSTRUCTIONS ARE SENT FIRST */
-
-const messages = [
+const messages=[
 {
 role:"system",
 content:SYSTEM_PROMPT
@@ -617,7 +886,7 @@ content:SYSTEM_PROMPT
 ...history.slice(-30)
 ];
 
-const response = await fetch(WORKER_URL,{
+const response=await fetch(WORKER_URL,{
 method:"POST",
 headers:{
 "Content-Type":"application/json"
@@ -628,95 +897,117 @@ messages:messages
 signal:controller.signal
 });
 
-/* READ RESPONSE */
-
-const raw = await response.text();
+const raw=await response.text();
 
 let data;
 
 try{
-data = JSON.parse(raw);
+data=JSON.parse(raw);
 }catch(e){
-throw new Error("Server imerudisha jibu lisilo la JSON.");
+throw new Error("Seva imerudisha taarifa isiyo sahihi.");
 }
-
-/* HTTP ERROR */
 
 if(!response.ok){
 
-const err = new Error(
-data.error || "HTTP error"
+const err=new Error(
+data.error||"HTTP error"
 );
 
-err.status = response.status;
-
+err.status=response.status;
 throw err;
-}
 
-/* API ERROR */
+}
 
 if(data.error){
 throw new Error(data.error);
 }
 
-/* AI RESPONSE */
+const reply=data.reply;
 
-const reply = data.reply;
-
-if(typeof reply !== "string" || !reply.trim()){
+if(typeof reply!=="string"||!reply.trim()){
 throw new Error("AI haikurudisha jibu.");
 }
 
-/* SHOW ANSWER */
+typingElement.remove();
+typingElement=null;
 
-typing.remove();
-
-addMsg(reply,"ai");
+addMessage(reply,"assistant");
 
 history.push({
 role:"assistant",
 content:reply
 });
 
-save();
+saveHistory();
 
 }catch(error){
 
-typing.remove();
+if(typingElement){
+typingElement.remove();
+typingElement=null;
+}
 
-console.error("Mwalimu AI error:",error);
+console.error("Inawezekana AI:",error);
 
-const errorMessage = friendlyError(error);
+if(error.name==="AbortError"){
 
-addMsg(
-"⚠️ **Samahani, Mwalimu AI amepata hitilafu.**\n\n" +
-errorMessage,
-"ai"
+notice.textContent="Umeisimamisha AI. Swali lako limehifadhiwa.";
+
+}else{
+
+notice.textContent=friendlyError(error);
+
+addMessage(
+"Samahani, ombi halijakamilika.\n\n"+
+friendlyError(error),
+"assistant"
 );
 
-errorInfo.textContent = error.status
-? "HTTP Status: " + error.status
-: "Angalia Cloudflare Worker na API connection.";
+}
 
 }finally{
 
 clearTimeout(timeout);
 
-isSending = false;
+isSending=false;
+controller=null;
 
-btn.disabled = false;
-btn.innerText = "Tuma ♥️";
+sendBtn.disabled=false;
+sendBtn.textContent="Tuma ↑";
+
+stopBtn.style.display="none";
 
 input.focus();
 
 }
+
 }
 
-/* NETWORK RESTORE */
+/* ENTER */
+
+input.addEventListener("keydown",e=>{
+
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+send();
+}
+
+});
+
+/* NETWORK */
 
 window.addEventListener("online",()=>{
-errorInfo.textContent = "";
+notice.textContent="Muunganisho wa intaneti umerejea.";
 });
+
+window.addEventListener("offline",()=>{
+notice.textContent="Umetoka kwenye intaneti.";
+});
+
+/* START */
+
+loadHistory();
+displayHistory();
 
 </script>
 
