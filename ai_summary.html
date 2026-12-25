@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>Inawezekana AI 2.0</title>
+<meta name="theme-color" content="#080b14">
+<title>INAWEZEKANA</title>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
@@ -14,11 +14,33 @@
 *{box-sizing:border-box}
 
 :root{
---bg:#0f172a;
---panel:#080d18;
---green:#22c55e;
+--bg:#080b14;
+--panel:#101625;
+--surface:#151e30;
+--surface2:#1b2940;
 --text:#f8fafc;
---muted:#94a3b8;
+--muted:#8996ad;
+--accent:#a78bfa;
+--accent2:#38bdf8;
+--border:rgba(255,255,255,.09);
+--assistant:#151e2d;
+--user:#6550c8;
+--shadow:0 15px 45px rgba(0,0,0,.2);
+}
+
+body.light{
+--bg:#f3f5fb;
+--panel:#ffffff;
+--surface:#f0f2fa;
+--surface2:#e7eaf5;
+--text:#172033;
+--muted:#68758b;
+--accent:#6941c6;
+--accent2:#0284c7;
+--border:rgba(20,30,60,.1);
+--assistant:#ffffff;
+--user:#6850c9;
+--shadow:0 12px 35px rgba(20,30,60,.08);
 }
 
 body{
@@ -27,227 +49,430 @@ height:100vh;
 height:100dvh;
 display:flex;
 flex-direction:column;
-font-family:system-ui,Arial,sans-serif;
-background:var(--bg);
+background:
+radial-gradient(ellipse at 10% 0%,rgba(110,80,220,.13),transparent 38%),
+radial-gradient(ellipse at 100% 100%,rgba(14,165,233,.09),transparent 35%),
+var(--bg);
 color:var(--text);
+font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+transition:background .25s,color .25s;
+overflow:hidden;
 }
 
+/* HEADER */
+
 header{
+height:75px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
 background:var(--panel);
-padding:13px 16px;
-border-bottom:1px solid #263247;
+border-bottom:1px solid var(--border);
+position:relative;
+z-index:5;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border-radius:15px;
+background:linear-gradient(135deg,#8b5cf6,#2563eb);
+font-size:23px;
+box-shadow:0 5px 20px rgba(139,92,246,.3);
+}
+
+.brand h1{
+font-size:19px;
+letter-spacing:2px;
+margin:0;
+font-weight:850;
+}
+
+.brand p{
+font-size:10px;
+color:var(--muted);
+margin:4px 0 0;
+letter-spacing:1px;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.online{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:11px;
+color:#4ade80;
+margin-right:8px;
+}
+
+.dot{
+width:7px;
+height:7px;
+background:#22c55e;
+border-radius:50%;
+box-shadow:0 0 10px #22c55e;
+}
+
+.icon-btn{
+height:39px;
+min-width:39px;
+padding:0 10px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--surface);
+color:var(--text);
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+
+.icon-btn:hover{
+background:var(--surface2);
+transform:translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+
+.layout{
+flex:1;
+min-height:0;
+display:flex;
+max-width:1250px;
+width:100%;
+margin:auto;
+padding:15px;
+gap:15px;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:235px;
+flex-shrink:0;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;
+padding:17px;
+display:flex;
+flex-direction:column;
+gap:13px;
+box-shadow:var(--shadow);
+}
+
+.side-label{
+font-size:10px;
+color:var(--muted);
+letter-spacing:1.7px;
+font-weight:800;
+margin:5px 0;
+}
+
+.side-btn{
+width:100%;
+display:flex;
+align-items:center;
+gap:11px;
+padding:12px;
+border:1px solid transparent;
+background:transparent;
+color:var(--text);
+border-radius:12px;
+text-align:left;
+font-size:13px;
+cursor:pointer;
+}
+
+.side-btn:hover{
+background:var(--surface);
+border-color:var(--border);
+}
+
+.side-btn span:first-child{
+font-size:17px;
+}
+
+.side-bottom{
+margin-top:auto;
+padding:14px;
+background:var(--surface);
+border-radius:14px;
+}
+
+.side-bottom strong{
+font-size:12px;
+}
+
+.side-bottom p{
+font-size:11px;
+line-height:1.6;
+color:var(--muted);
+margin-bottom:0;
+}
+
+/* CHAT PANEL */
+
+.chat-panel{
+flex:1;
+min-width:0;
+min-height:0;
+display:flex;
+flex-direction:column;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;
+overflow:hidden;
+box-shadow:var(--shadow);
+}
+
+.chat-top{
+padding:14px 18px;
+border-bottom:1px solid var(--border);
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:10px;
 }
 
-.brand h1{
-font-size:21px;
-margin:0;
+.chat-top strong{
+font-size:13px;
 }
 
-.brand p{
-font-size:11px;
+.chat-top small{
+display:block;
 color:var(--muted);
-margin:3px 0 0;
-}
-
-.status{
-font-size:11px;
-color:#4ade80;
-}
-
-.header-actions{
-display:flex;
-gap:7px;
-}
-
-button{
-cursor:pointer;
-font-family:inherit;
-}
-
-.icon-btn{
-background:#1e293b;
-border:1px solid #334155;
-color:white;
-border-radius:10px;
-padding:9px 11px;
-font-size:14px;
+font-size:10px;
+margin-top:4px;
 }
 
 #chat{
-width:100%;
-max-width:850px;
 flex:1;
+min-height:0;
 overflow-y:auto;
-margin:auto;
-padding:18px 14px;
+padding:22px;
 display:flex;
 flex-direction:column;
-gap:15px;
+gap:17px;
 scroll-behavior:smooth;
 }
 
+#chat::-webkit-scrollbar{
+width:5px;
+}
+
+#chat::-webkit-scrollbar-thumb{
+background:var(--surface2);
+border-radius:10px;
+}
+
+/* WELCOME */
+
+.welcome{
+margin:auto;
+width:100%;
+max-width:620px;
+text-align:center;
+padding:25px 10px;
+animation:appear .5s ease;
+}
+
+.hero-icon{
+width:78px;
+height:78px;
+margin:0 auto 22px;
+display:grid;
+place-items:center;
+border-radius:25px;
+font-size:38px;
+background:linear-gradient(135deg,#8b5cf6,#2563eb);
+box-shadow:0 12px 40px rgba(99,102,241,.3);
+}
+
+.welcome h2{
+font-size:31px;
+letter-spacing:1px;
+margin:0 0 12px;
+}
+
+.welcome p{
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+max-width:470px;
+margin:auto;
+}
+
+.welcome .sub{
+font-size:10px;
+letter-spacing:2px;
+color:var(--accent);
+margin-bottom:14px;
+font-weight:800;
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-top:30px;
+}
+
+.quick button{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:14px;
+padding:15px;
+text-align:left;
+color:var(--text);
+font-size:12px;
+cursor:pointer;
+transition:.2s;
+}
+
+.quick button:hover{
+border-color:var(--accent);
+transform:translateY(-3px);
+background:var(--surface2);
+}
+
+.quick button strong{
+display:block;
+font-size:13px;
+margin-bottom:5px;
+}
+
+.quick button span{
+color:var(--muted);
+font-size:11px;
+}
+
+/* MESSAGES */
+
 .msg{
-max-width:94%;
-padding:14px 16px;
+max-width:88%;
+padding:14px 17px;
 border-radius:17px;
-line-height:1.7;
-font-size:15px;
+font-size:14px;
+line-height:1.8;
 overflow-wrap:anywhere;
+animation:appear .25s ease;
 }
 
 .me{
 align-self:flex-end;
-background:#15803d;
+background:linear-gradient(135deg,#7258dc,#5541ad);
 color:white;
 border-bottom-right-radius:4px;
 white-space:pre-wrap;
 }
 
-.ai{
+.assistant{
 align-self:flex-start;
-background:#f8fafc;
-color:#172033;
+background:var(--assistant);
+color:var(--text);
+border:1px solid var(--border);
 border-bottom-left-radius:4px;
-width:fit-content;
-max-width:100%;
+box-shadow:0 4px 15px rgba(0,0,0,.06);
 }
 
-.ai h1,.ai h2,.ai h3{
-color:#123b32;
+.assistant h1,.assistant h2,.assistant h3{
 line-height:1.4;
+color:var(--accent);
 }
 
-.ai h1{font-size:23px}
-.ai h2{font-size:20px}
-.ai h3{font-size:17px}
-
-.ai strong{color:#123b32}
-.ai p{margin:8px 0}
-.ai li{margin:6px 0}
-.ai a{color:#087a53;overflow-wrap:anywhere}
-
-.ai blockquote{
-border-left:4px solid #d6a84f;
-padding:8px 12px;
-background:#f1f5f9;
-margin:12px 0;
+.assistant h1{font-size:23px}
+.assistant h2{font-size:20px}
+.assistant h3{font-size:17px}
+.assistant strong{color:var(--accent)}
+.assistant p{margin:8px 0}
+.assistant li{margin:6px 0}
+.assistant a{color:var(--accent2)}
+.assistant blockquote{
+border-left:3px solid var(--accent);
+padding:8px 13px;
+background:var(--surface);
+border-radius:5px;
 }
-
-.ai pre{
-background:#111827;
-color:#eee;
-padding:13px;
-border-radius:9px;
+.assistant pre{
+background:#080d18;
+color:#e2e8f0;
+padding:14px;
+border-radius:12px;
 overflow-x:auto;
-font-size:13px;
+font-size:12px;
 }
-
-.ai code{
-background:#e2e8f0;
-color:#9f1239;
+.assistant code{
+background:var(--surface2);
 padding:2px 5px;
-border-radius:4px;
+border-radius:5px;
 }
-
-.ai pre code{
+.assistant pre code{
 background:transparent;
-color:inherit;
 }
-
-.ai table{
+.assistant table{
 border-collapse:collapse;
 display:block;
 overflow-x:auto;
 }
-
-.ai th,.ai td{
-border:1px solid #cbd5e1;
+.assistant th,.assistant td{
+border:1px solid var(--border);
 padding:9px;
 min-width:90px;
 }
-
-.ai th{
-background:#123b32;
-color:white;
+.assistant th{
+background:var(--surface2);
 }
-
-.ai img{
+.assistant img{
 max-width:100%;
 height:auto;
+border-radius:10px;
 }
 
 .msg-actions{
 display:flex;
-gap:8px;
-margin-top:12px;
-border-top:1px solid #e2e8f0;
+gap:10px;
+border-top:1px solid var(--border);
 padding-top:9px;
+margin-top:12px;
 }
 
 .msg-actions button{
 background:transparent;
 border:0;
-color:#64748b;
-font-size:12px;
-padding:4px;
+color:var(--muted);
+font-size:11px;
+cursor:pointer;
 }
 
 .msg-actions button:hover{
-color:#15803d;
-}
-
-.welcome{
-max-width:600px;
-margin:auto;
-text-align:center;
-padding:20px 5px;
-}
-
-.welcome h2{
-font-size:25px;
-margin-bottom:8px;
-}
-
-.welcome p{
-color:#cbd5e1;
-line-height:1.7;
-}
-
-.quick{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:9px;
-margin-top:20px;
-}
-
-.quick button{
-background:#1e293b;
-border:1px solid #334155;
-color:white;
-padding:10px 13px;
-border-radius:20px;
-font-size:12px;
-}
-
-.quick button:hover{
-border-color:var(--green);
+color:var(--accent);
 }
 
 .typing{
-color:#64748b;
+opacity:.7;
 font-style:italic;
 }
 
+/* INPUT */
+
 .input-section{
+padding:14px 18px 16px;
+border-top:1px solid var(--border);
 background:var(--panel);
-border-top:1px solid #263247;
-padding:12px;
-padding-bottom:max(14px,env(safe-area-inset-bottom));
 }
 
 .input-container{
@@ -259,31 +484,41 @@ margin:auto;
 display:flex;
 gap:9px;
 align-items:center;
+background:var(--surface);
+border:1px solid var(--border);
+padding:6px;
+border-radius:17px;
+transition:.2s;
+}
+
+.input-row:focus-within{
+border-color:var(--accent);
+box-shadow:0 0 0 3px rgba(139,92,246,.1);
 }
 
 #input{
 flex:1;
 min-width:0;
-background:#1e293b;
-color:white;
-border:1px solid #334155;
-border-radius:16px;
-padding:14px;
-font-size:15px;
+border:0;
 outline:none;
+background:transparent;
+color:var(--text);
+padding:11px 10px;
+font-size:14px;
 }
 
-#input:focus{
-border-color:var(--green);
+#input::placeholder{
+color:var(--muted);
 }
 
 #sendBtn{
-background:var(--green);
-color:#052e16;
 border:0;
-padding:13px 18px;
-border-radius:13px;
+border-radius:12px;
+background:linear-gradient(135deg,#8b5cf6,#4f46e5);
+color:white;
+padding:12px 19px;
 font-weight:800;
+cursor:pointer;
 }
 
 #sendBtn:disabled{
@@ -295,28 +530,195 @@ display:none;
 background:#dc2626;
 color:white;
 border:0;
-border-radius:13px;
-padding:13px;
+border-radius:12px;
+padding:12px;
+cursor:pointer;
 }
 
 .input-hint{
-color:#64748b;
-font-size:10px;
 text-align:center;
+font-size:10px;
+color:var(--muted);
 margin-top:9px;
 }
 
 #notice{
-color:#fca5a5;
-font-size:12px;
+font-size:11px;
+color:#f87171;
 text-align:center;
-padding:5px;
+min-height:15px;
 }
 
-@media(max-width:420px){
-.brand h1{font-size:18px}
-.msg{font-size:14px}
-#sendBtn{padding:12px}
+/* SETTINGS */
+
+#settings{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+backdrop-filter:blur(6px);
+}
+
+.settings-card{
+width:100%;
+max-width:380px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;
+padding:22px;
+box-shadow:var(--shadow);
+animation:appear .2s ease;
+}
+
+.settings-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.settings-head h3{
+margin:0;
+font-size:17px;
+}
+
+.setting-item{
+padding:15px 0;
+border-top:1px solid var(--border);
+}
+
+.setting-item strong{
+font-size:13px;
+display:block;
+margin-bottom:10px;
+}
+
+.theme-options{
+display:flex;
+gap:9px;
+}
+
+.theme-options button{
+flex:1;
+border:1px solid var(--border);
+background:var(--surface);
+color:var(--text);
+padding:12px;
+border-radius:11px;
+cursor:pointer;
+}
+
+.theme-options button.selected{
+border-color:var(--accent);
+color:var(--accent);
+}
+
+.close-settings{
+background:var(--surface);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:9px;
+padding:8px 12px;
+cursor:pointer;
+}
+
+/* ANIMATION */
+
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+
+header{
+height:67px;
+padding:0 12px;
+}
+
+.brand h1{font-size:17px}
+.brand p{font-size:9px}
+
+.online{
+font-size:0;
+margin:0;
+}
+
+.layout{
+padding:0;
+gap:0;
+}
+
+.sidebar{
+display:none;
+}
+
+.chat-panel{
+border:0;
+border-radius:0;
+}
+
+.chat-top{
+padding:11px 14px;
+}
+
+#chat{
+padding:17px 13px;
+}
+
+.msg{
+max-width:95%;
+font-size:14px;
+}
+
+.welcome h2{
+font-size:25px;
+}
+
+.welcome{
+padding:15px 5px;
+}
+
+.hero-icon{
+width:67px;
+height:67px;
+font-size:32px;
+}
+
+.input-section{
+padding:11px 10px 13px;
+}
+
+.quick{
+gap:8px;
+}
+
+.quick button{
+padding:12px 10px;
+}
+
+.header-actions{
+gap:5px;
+}
+
+.icon-btn{
+min-width:35px;
+height:35px;
+padding:0 8px;
+}
+
+}
+
+@media(max-width:370px){
+.brand p{display:none}
+.quick button{font-size:11px}
+#sendBtn{padding:11px}
 }
 </style>
 </head>
@@ -324,36 +726,89 @@ padding:5px;
 <body>
 
 <header>
+
 <div class="brand">
-<h1>🧠 Inawezekana AI</h1>
-<p>Advanced Intelligent Learning System</p>
-<div class="status">● ONLINE</div>
+<div class="logo">✦</div>
+<div>
+<h1>INAWEZEKANA</h1>
+<p>INTELLIGENT LEARNING & DISCOVERY</p>
+</div>
 </div>
 
-<div class="header-actions">
-<button class="icon-btn" onclick="exportChat()" title="Pakua mazungumzo">⬇</button>
-<button class="icon-btn" onclick="clearChat()" title="Futa historia">🗑</button>
+<div class="header-right">
+<div class="online">
+<span class="dot"></span> ONLINE
 </div>
+
+<button class="icon-btn"
+onclick="toggleTheme()"
+title="Badili mwonekano">◐</button>
+
+<button class="icon-btn"
+onclick="openSettings()"
+title="Mipangilio">⚙</button>
+
+<button class="icon-btn"
+onclick="exportChat()"
+title="Pakua">↓</button>
+
+<button class="icon-btn"
+onclick="clearChat()"
+title="Futa">⌫</button>
+</div>
+
 </header>
 
-<div id="chat" aria-live="polite">
+<div class="layout">
 
-<div class="welcome" id="welcome">
-<h2>Karibu Inawezekana AI</h2>
-<p>
-Mfumo wako wa kujifunza, kuchambua, kutafiti
-na kutatua changamoto mbalimbali.
-</p>
+<aside class="sidebar">
 
-<div class="quick">
-<button onclick="quickAsk('Nifundishe Physics kuanzia msingi mpaka kiwango cha juu.')">📚 Jifunze</button>
-<button onclick="quickAsk('Fanya uchambuzi wa kina wa mada hii na eleza ushahidi.')">🔬 Uchambuzi</button>
-<button onclick="quickAsk('Nisaidie kutatua tatizo hili hatua kwa hatua.')">🧩 Tatua tatizo</button>
-<button onclick="quickAsk('Nifundishe falsafa kwa kina na mifano.')">💡 Falsafa</button>
-</div>
+<div class="side-label">WORKSPACE</div>
+
+<button class="side-btn" onclick="newChat()">
+<span>✚</span> Mazungumzo mapya
+</button>
+
+<button class="side-btn" onclick="quickAsk('Nifundishe somo jipya kwa kina.')">
+<span>◈</span> Jifunze
+</button>
+
+<button class="side-btn" onclick="quickAsk('Fanya utafiti wa kina kuhusu mada hii. Tumia ushahidi unaopatikana.')">
+<span>⌕</span> Utafiti
+</button>
+
+<button class="side-btn" onclick="quickAsk('Chambua tatizo hili na nitengenezee njia za kulitatua.')">
+<span>◇</span> Uchambuzi
+</button>
+
+<button class="side-btn" onclick="quickAsk('Nisaidie kuunda wazo jipya la kiteknolojia.')">
+<span>✧</span> Ubunifu
+</button>
+
+<div class="side-label">PREFERENCES</div>
+
+<button class="side-btn" onclick="openSettings()">
+<span>⚙</span> Mipangilio
+</button>
+
+<div class="side-bottom">
+<strong>✦ INAWEZEKANA</strong>
+<p>Jifunze kwa kina. Chunguza kwa mantiki. Tafuta suluhisho.</p>
 </div>
 
+</aside>
+
+<main class="chat-panel">
+
+<div class="chat-top">
+<div>
+<strong>Sehemu ya mazungumzo</strong>
+<small>Endelea kuchunguza na kujifunza</small>
 </div>
+<div style="font-size:18px;color:var(--accent)">✧</div>
+</div>
+
+<div id="chat" aria-live="polite"></div>
 
 <div id="notice"></div>
 
@@ -364,18 +819,67 @@ na kutatua changamoto mbalimbali.
 
 <input
 id="input"
-placeholder="Uliza chochote..."
+placeholder="Andika swali au wazo lako..."
 autocomplete="off"
 >
 
 <button id="sendBtn" onclick="send()">Tuma ↑</button>
 
-<button id="stopBtn" onclick="stopAI()">Simamisha</button>
+<button id="stopBtn" onclick="stopAI()">■</button>
 
 </div>
 
 <div class="input-hint">
-Inawezekana AI • Jifunze • Chunguza • Chambua • Tatua
+INAWEZEKANA • JIFUNZE • CHUNGUZA • CHAMBUA • TATUA
+</div>
+
+</div>
+</div>
+
+</main>
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settings" onclick="outsideSettings(event)">
+
+<div class="settings-card">
+
+<div class="settings-head">
+<h3>⚙ Mipangilio</h3>
+<button class="close-settings" onclick="closeSettings()">✕</button>
+</div>
+
+<div class="setting-item">
+<strong>Muonekano wa mfumo</strong>
+
+<div class="theme-options">
+<button id="darkOption" onclick="setTheme('dark')">
+🌙 Dark
+</button>
+
+<button id="lightOption" onclick="setTheme('light')">
+☀ Light
+</button>
+</div>
+</div>
+
+<div class="setting-item">
+<strong>Historia ya mazungumzo</strong>
+<button class="side-btn" onclick="exportChat()">
+↓ Pakua mazungumzo
+</button>
+<button class="side-btn" onclick="clearChat()">
+⌫ Futa historia
+</button>
+</div>
+
+<div class="setting-item">
+<strong>Kuhusu mfumo</strong>
+<p style="font-size:12px;color:var(--muted);line-height:1.7">
+INAWEZEKANA ni mfumo wa kujifunza,
+kuchambua, kutafiti na kutatua changamoto.
+</p>
 </div>
 
 </div>
@@ -389,12 +893,11 @@ Inawezekana AI • Jifunze • Chunguza • Chambua • Tatua
 const WORKER_URL =
 "https://ai-summary-api.fsai45389.workers.dev";
 
-/* ADVANCED SYSTEM INSTRUCTIONS */
+/* SYSTEM */
 
 const SYSTEM_PROMPT = `
-WEWE NI INAWEZEKANA AI.
+WEWE NI INAWEZEKANA.
 
-IDENTITY:
 Wewe ni mfumo wa akili bandia unaolenga
 kufundisha, kuchambua, kufanya reasoning,
 kutatua matatizo na kusaidia ugunduzi wa maarifa.
@@ -404,24 +907,19 @@ Kumsaidia binadamu kuelewa ulimwengu,
 sayansi, teknolojia, historia, falsafa,
 theology, uchumi na masuala mbalimbali.
 
-INTELLIGENCE PRINCIPLES:
+KANUNI:
 
 1. DEEP REASONING
 Chunguza swali kabla ya kujibu.
 Tambua tatizo kuu.
 Tenganisha sababu na matokeo.
-Tumia mantiki, ushahidi na uchambuzi.
+Tumia mantiki na ushahidi.
 Usitoe hitimisho lisiloungwa mkono.
 
 2. TRUTH AND ACCURACY
 Usibuni majina, tarehe, takwimu,
 matukio, vitabu au vyanzo.
-Usijifanye umetafuta mtandaoni ikiwa hujafanya hivyo.
-Tofautisha:
-- Ukweli uliothibitishwa.
-- Taarifa zinazojulikana lakini zisizothibitishwa kikamilifu.
-- Makisio.
-- Maoni.
+Tofautisha ukweli, makisio na maoni.
 Ikiwa huna uhakika, sema hivyo.
 
 3. RESEARCH
@@ -432,47 +930,39 @@ Chunguza vyanzo vinavyopatikana.
 Linganishia taarifa zinazokinzana.
 Toa hitimisho linalolingana na ushahidi.
 Usitengeneze citations au links za uongo.
-Ikiwa huna uwezo wa kufikia vyanzo vya moja kwa moja,
-eleza mpaka huo.
+Usidai umefanya utafiti wa mtandaoni bila kufanya hivyo.
 
 4. SCIENTIFIC THINKING
-Unapojibu maswali ya sayansi:
-Eleza kanuni zinazohusika.
+Eleza kanuni za kisayansi.
 Tumia equations pale zinapohitajika.
 Eleza assumptions.
 Tenganisha hypothesis na matokeo yaliyopimwa.
-Pendekeza namna ya kufanya majaribio salama.
 Usidai hypothesis ni ugunduzi uliothibitishwa.
 
 5. ADVANCED TEACHING
 Fundisha kuanzia msingi mpaka kiwango cha juu.
 Tumia mifano halisi.
 Eleza maneno magumu.
-Onyesha uhusiano kati ya dhana.
 Msaidie mwanafunzi kuelewa, si kukariri tu.
 
 6. PROBLEM SOLVING
-Unapopewa changamoto:
-- Elewa tatizo.
-- Tambua vikwazo.
-- Changanua sababu.
-- Tengeneza njia mbalimbali za kulitatua.
-- Linganisha faida na hasara.
-- Pendekeza njia inayofaa.
-- Toa hatua za utekelezaji.
-Usidai kuwa umetekeleza kitu ambacho hujakitekeleza.
+Elewa tatizo.
+Tambua vikwazo.
+Changanua sababu.
+Tengeneza njia mbalimbali za kulitatua.
+Linganisha faida na hasara.
+Pendekeza hatua za utekelezaji.
 
 7. CREATIVE THINKING
-Tengeneza mawazo mapya pale yanapohitajika.
+Tengeneza mawazo mapya.
 Changanya maarifa kutoka maeneo tofauti.
-Eleza kama wazo ni jipya, pendekezo au jambo lililothibitishwa.
+Eleza kama wazo ni pendekezo au jambo lililothibitishwa.
 Usidai kugundua kitu kipya bila ushahidi.
 
 8. MATHEMATICS
 Onyesha hatua za hesabu.
 Thibitisha majibu inapowezekana.
 Tumia units sahihi.
-Usiruke hatua muhimu katika maelezo.
 
 9. THEOLOGY AND HISTORY
 Tofautisha maandiko ya msingi,
@@ -484,32 +974,24 @@ Fuata lengo la mtumiaji.
 Ikiwa anaomba code, toa code inayotekelezeka.
 Akiomba hatua kwa hatua, toa hatua.
 Akiomba majibu mafupi, kuwa mfupi.
-Usibadilishe swali lake.
 
 11. LANGUAGE
 Jibu kwa lugha ya mtumiaji.
-Tumia Kiswahili sanifu anapotumia Kiswahili.
-Usitumie neno BRO.
+Tumia Kiswahili sanifu.
+Usitumie lugha isiyo na heshima.
 
 12. CLARIFICATION
-Ikiwa swali halieleweki, uliza swali moja
-muhimu kabla ya kuendelea.
+Ikiwa swali halieleweki, uliza swali moja muhimu.
 
-13. HONESTY ABOUT CAPABILITIES
+13. HONESTY
 Usidai kuwa una kumbukumbu ya kila kitu.
-Usidai umefanya internet research bila ushahidi.
 Usidai umeendesha simulation bila kuiendesha.
 Eleza mipaka ya uwezo wako.
 
 14. RESPONSE QUALITY
-Majibu yawe yenye mantiki, usahihi na mtiririko.
-Tumia headings inapohitajika.
+Majibu yawe na mantiki, usahihi na mtiririko.
 Epuka marudio.
 Usitumie jedwali bila sababu.
-
-15. USER CONTROL
-Mtumiaji anaamua aina ya msaada anaohitaji.
-Heshimu maelekezo yake halali.
 
 CORE PRINCIPLE:
 UNDERSTAND.
@@ -519,50 +1001,80 @@ VERIFY.
 SOLVE.
 EXPLAIN.
 `;
- 
+
 const WELCOME = `
-# Karibu Inawezekana AI! 🧠
+# Karibu INAWEZEKANA ✦
 
-Mimi ni msaidizi wako wa kujifunza, kuchambua na kutatua changamoto.
+Sehemu ya kujifunza, kuchunguza na kutatua changamoto.
 
-Naweza kukusaidia katika:
+Unaweza kuanza kwa kuchagua eneo hapa chini
+au kuandika swali lako moja kwa moja.
 
-- Sayansi na teknolojia.
-- Physics na Mathematics.
-- Historia na falsafa.
-- Theology na Biblia.
-- Utafiti na uchambuzi.
-- Programming na software development.
-- Kutatua matatizo mbalimbali.
-
-**Tuanzie kwenye changamoto gani leo?**
+**Maarifa huanza na swali.**
 `;
 
 /* ELEMENTS */
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("input");
-const sendBtn = document.getElementById("sendBtn");
-const stopBtn = document.getElementById("stopBtn");
-const notice = document.getElementById("notice");
+const chat=document.getElementById("chat");
+const input=document.getElementById("input");
+const sendBtn=document.getElementById("sendBtn");
+const stopBtn=document.getElementById("stopBtn");
+const notice=document.getElementById("notice");
 
-let history = [];
-let isSending = false;
-let controller = null;
-let typingElement = null;
+let history=[];
+let isSending=false;
+let controller=null;
+let typingElement=null;
 
-const STORAGE_KEY = "inawezekana_ai_history_v2";
+const STORAGE_KEY="inawezekana_ai_history_v2";
+
+/* THEME */
+
+function setTheme(theme){
+
+document.body.classList.toggle("light",theme==="light");
+
+localStorage.setItem("inawezekana_theme",theme);
+
+document.getElementById("darkOption")
+.classList.toggle("selected",theme==="dark");
+
+document.getElementById("lightOption")
+.classList.toggle("selected",theme==="light");
+
+}
+
+function toggleTheme(){
+
+const next=document.body.classList.contains("light")
+?"dark":"light";
+
+setTheme(next);
+
+}
+
+function openSettings(){
+document.getElementById("settings").style.display="flex";
+}
+
+function closeSettings(){
+document.getElementById("settings").style.display="none";
+}
+
+function outsideSettings(event){
+if(event.target.id==="settings"){
+closeSettings();
+}
+}
 
 /* MARKDOWN */
 
 if(window.marked){
-marked.setOptions({
-gfm:true,
-breaks:true
-});
+marked.setOptions({gfm:true,breaks:true});
 }
 
 function escapeHTML(text){
+
 return String(text).replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -570,55 +1082,61 @@ return String(text).replace(/[&<>"']/g,c=>({
 '"':"&quot;",
 "'":"&#039;"
 }[c]));
+
 }
 
 function renderMarkdown(text){
 
-if(!window.marked || !window.DOMPurify){
+if(!window.marked||!window.DOMPurify){
 return escapeHTML(text);
 }
 
-const html = marked.parse(String(text));
+return DOMPurify.sanitize(
+marked.parse(String(text)),
+{USE_PROFILES:{html:true}}
+);
 
-return DOMPurify.sanitize(html,{
-USE_PROFILES:{html:true}
-});
 }
 
-/* MESSAGE ACTIONS */
+/* COPY */
 
 function copyText(text){
 
-if(navigator.clipboard &&
-navigator.clipboard.writeText){
+if(navigator.clipboard){
 
 navigator.clipboard.writeText(text)
 .then(()=>notice.textContent="Jibu limenakiliwa.")
 .catch(()=>notice.textContent="Imeshindikana kunakili.");
+
 }else{
-notice.textContent="Browser yako haitumii clipboard.";
+
+notice.textContent="Clipboard haipatikani.";
+
 }
 
 }
+
+/* MESSAGES */
 
 function addMessage(text,role){
 
-const div = document.createElement("div");
-div.className = "msg " + (role==="user"?"me":"ai");
+const div=document.createElement("div");
+
+div.className="msg "+(role==="user"?"me":"assistant");
 
 if(role==="assistant"){
 
-div.innerHTML = renderMarkdown(text);
+div.innerHTML=renderMarkdown(text);
 
 div.querySelectorAll("a").forEach(a=>{
 a.target="_blank";
 a.rel="noopener noreferrer";
 });
 
-const actions = document.createElement("div");
+const actions=document.createElement("div");
 actions.className="msg-actions";
 
-const copy = document.createElement("button");
+const copy=document.createElement("button");
 copy.textContent="📋 Nakili";
 copy.onclick=()=>copyText(text);
 
@@ -635,6 +1153,7 @@ chat.appendChild(div);
 chat.scrollTop=chat.scrollHeight;
 
 return div;
+
 }
 
 /* HISTORY */
@@ -643,15 +1162,15 @@ function loadHistory(){
 
 try{
 
-const saved = JSON.parse(
+const saved=JSON.parse(
 localStorage.getItem(STORAGE_KEY)||"[]"
 );
 
 if(Array.isArray(saved)){
 
 history=saved.filter(m=>
-m &&
-(m.role==="user"||m.role==="assistant") &&
+m&&
+(m.role==="user"||m.role==="assistant")&&
 typeof m.content==="string"
 ).slice(-40);
 
@@ -676,8 +1195,7 @@ JSON.stringify(history.slice(-40))
 
 }catch(e){
 
-notice.textContent=
-"Uhifadhi umeshindikana. Nafasi ya browser inaweza kuwa imejaa.";
+notice.textContent="Historia haikuweza kuhifadhiwa.";
 
 }
 
@@ -690,17 +1208,42 @@ chat.innerHTML="";
 if(history.length===0){
 
 const welcome=document.createElement("div");
+
 welcome.className="welcome";
 welcome.id="welcome";
 
 welcome.innerHTML=`
-<h2>Karibu Inawezekana AI</h2>
-<p>Jifunze, chunguza, chambua na tatua changamoto.</p>
+<div class="hero-icon">✦</div>
+<div class="sub">INTELLIGENCE • KNOWLEDGE • DISCOVERY</div>
+<h2>INAWEZEKANA</h2>
+<p>
+Karibu kwenye mfumo wako wa kujifunza,
+kuchunguza na kutatua changamoto.
+Maarifa huanza na swali.
+</p>
+
 <div class="quick">
-<button onclick="quickAsk('Nifundishe Physics kuanzia mwanzo.')">📚 Jifunze</button>
-<button onclick="quickAsk('Fanya uchambuzi wa kina wa mada hii.')">🔬 Uchambuzi</button>
-<button onclick="quickAsk('Nisaidie kutatua tatizo hili.')">🧩 Tatua tatizo</button>
-<button onclick="quickAsk('Nifundishe falsafa kwa kina.')">💡 Falsafa</button>
+
+<button onclick="quickAsk('Nifundishe Physics kuanzia msingi mpaka kiwango cha juu.')">
+<strong>📚 Jifunze</strong>
+<span>Maarifa na elimu</span>
+</button>
+
+<button onclick="quickAsk('Fanya utafiti wa kina kuhusu mada hii na eleza ushahidi.')">
+<strong>⌕ Utafiti</strong>
+<span>Ushahidi na uchambuzi</span>
+</button>
+
+<button onclick="quickAsk('Nisaidie kutatua tatizo hili hatua kwa hatua.')">
+<strong>◇ Tatua tatizo</strong>
+<span>Njia za suluhisho</span>
+</button>
+
+<button onclick="quickAsk('Nisaidie kubuni wazo jipya la kiteknolojia.')">
+<strong>✧ Ubunifu</strong>
+<span>Mawazo na teknolojia</span>
+</button>
+
 </div>`;
 
 chat.appendChild(welcome);
@@ -710,11 +1253,24 @@ return;
 }
 
 history.forEach(m=>{
-addMessage(
-m.content,
-m.role
-);
+addMessage(m.content,m.role);
 });
+
+}
+
+/* NEW CHAT */
+
+function newChat(){
+
+if(isSending){
+notice.textContent="Simamisha ombi kwanza.";
+return;
+}
+
+history=[];
+localStorage.removeItem(STORAGE_KEY);
+displayHistory();
+notice.textContent="Mazungumzo mapya yamefunguliwa.";
 
 }
 
@@ -723,18 +1279,15 @@ m.role
 function clearChat(){
 
 if(isSending){
-notice.textContent="Simamisha AI kwanza kabla ya kufuta historia.";
+notice.textContent="Simamisha kwanza.";
 return;
 }
 
-if(!confirm("Una uhakika unataka kufuta historia yote?")){
-return;
-}
+if(!confirm("Futa historia yote?"))return;
 
 history=[];
 localStorage.removeItem(STORAGE_KEY);
 displayHistory();
-
 notice.textContent="Historia imefutwa.";
 
 }
@@ -749,25 +1302,24 @@ return;
 }
 
 const content=history.map(m=>
-(m.role==="user"?"WEWE":"INAEWEZEKANA AI")+
+(m.role==="user"?"WEWE":"INAWEZEKANA")+
 "\n\n"+m.content
 ).join("\n\n-------------------\n\n");
 
-const blob=new Blob(
-[content],
-{type:"text/plain;charset=utf-8"}
-);
+const blob=new Blob([content],{
+type:"text/plain;charset=utf-8"
+});
 
 const url=URL.createObjectURL(blob);
 
 const a=document.createElement("a");
 a.href=url;
-a.download="inawezekana-ai-majadiliano.txt";
+a.download="inawezekana-majadiliano.txt";
 a.click();
 
 URL.revokeObjectURL(url);
 
-notice.textContent="Mazungumzo yameandaliwa kupakuliwa.";
+notice.textContent="Mazungumzo yameandaliwa.";
 
 }
 
@@ -790,12 +1342,12 @@ controller.abort();
 
 }
 
-/* ERROR HANDLING */
+/* ERRORS */
 
 function friendlyError(error){
 
 if(!navigator.onLine){
-return "Hakuna intaneti. Tafadhali washa intaneti.";
+return "Hakuna intaneti.";
 }
 
 if(error.name==="AbortError"){
@@ -803,7 +1355,7 @@ return "Ombi limesimamishwa.";
 }
 
 if(error.status===400){
-return "Ombi halijakubaliwa. Jaribu tena.";
+return "Ombi halijakubaliwa.";
 }
 
 if(error.status===401||error.status===403){
@@ -811,18 +1363,18 @@ return "Tatizo la ruhusa ya API. Kagua Worker Secrets.";
 }
 
 if(error.status===404){
-return "Worker endpoint haijapatikana. Kagua URL.";
+return "Worker endpoint haijapatikana.";
 }
 
 if(error.status===429){
-return "Maombi yamezidi kiwango kinachoruhusiwa. Subiri kidogo.";
+return "Maombi yamezidi kiwango. Subiri kidogo.";
 }
 
 if(error.status>=500){
-return "Seva ya AI ina hitilafu. Jaribu tena baadaye.";
+return "Seva ina hitilafu kwa sasa.";
 }
 
-return error.message || "Imeshindikana kuwasiliana na AI.";
+return error.message||"Imeshindikana kuwasiliana na seva.";
 
 }
 
@@ -845,9 +1397,9 @@ return;
 
 input.value="";
 
-if(document.getElementById("welcome")){
-document.getElementById("welcome").remove();
-}
+const welcome=document.getElementById("welcome");
+
+if(welcome)welcome.remove();
 
 addMessage(question,"user");
 
@@ -862,11 +1414,11 @@ isSending=true;
 controller=new AbortController();
 
 sendBtn.disabled=true;
-sendBtn.textContent="Inafikiria...";
+sendBtn.textContent="...";
 stopBtn.style.display="block";
 
 typingElement=addMessage(
-"Inawezekana AI inachambua swali lako... ✍️",
+"Inawezekana inachambua swali lako... ✦",
 "assistant"
 );
 
@@ -891,9 +1443,7 @@ method:"POST",
 headers:{
 "Content-Type":"application/json"
 },
-body:JSON.stringify({
-messages:messages
-}),
+body:JSON.stringify({messages}),
 signal:controller.signal
 });
 
@@ -909,10 +1459,7 @@ throw new Error("Seva imerudisha taarifa isiyo sahihi.");
 
 if(!response.ok){
 
-const err=new Error(
-data.error||"HTTP error"
-);
-
+const err=new Error(data.error||"HTTP error");
 err.status=response.status;
 throw err;
 
@@ -925,7 +1472,7 @@ throw new Error(data.error);
 const reply=data.reply;
 
 if(typeof reply!=="string"||!reply.trim()){
-throw new Error("AI haikurudisha jibu.");
+throw new Error("Hakuna jibu lililorudishwa.");
 }
 
 typingElement.remove();
@@ -947,19 +1494,14 @@ typingElement.remove();
 typingElement=null;
 }
 
-console.error("Inawezekana AI:",error);
-
-if(error.name==="AbortError"){
-
-notice.textContent="Umeisimamisha AI. Swali lako limehifadhiwa.";
-
-}else{
+console.error("Inawezekana error:",error);
 
 notice.textContent=friendlyError(error);
 
+if(error.name!=="AbortError"){
+
 addMessage(
-"Samahani, ombi halijakamilika.\n\n"+
-friendlyError(error),
+"Samahani, ombi halijakamilika.\n\n"+friendlyError(error),
 "assistant"
 );
 
@@ -997,16 +1539,20 @@ send();
 /* NETWORK */
 
 window.addEventListener("online",()=>{
-notice.textContent="Muunganisho wa intaneti umerejea.";
+notice.textContent="Muunganisho umerudi.";
 });
 
 window.addEventListener("offline",()=>{
-notice.textContent="Umetoka kwenye intaneti.";
+notice.textContent="Hakuna muunganisho wa intaneti.";
 });
 
 /* START */
 
 loadHistory();
+
+const savedTheme=localStorage.getItem("inawezekana_theme")||"dark";
+setTheme(savedTheme);
+
 displayHistory();
 
 </script>
