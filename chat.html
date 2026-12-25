@@ -4,18 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#091b16">
 <title>Maarifa Bure | Community</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#000;
---panel:#080d0b;
---border:#202a25;
---green:#176b50;
---gold:#d6a84f;
---text:#e7eee9;
---muted:#84948a;
+--bg:#08110e;
+--panel:#101c17;
+--panel2:#14231c;
+--border:#24352c;
+--green:#1d805d;
+--green2:#2caa79;
+--gold:#dfbd78;
+--text:#edf5ef;
+--muted:#91a398;
+--bubble:#17251e;
 }
 
 *{box-sizing:border-box}
@@ -24,7 +31,8 @@ body{
 margin:0;
 background:var(--bg);
 color:var(--text);
-font-family:Arial,Helvetica,sans-serif;
+font-family:'DM Sans',Arial,sans-serif;
+overflow-x:hidden;
 }
 
 /* HEADER */
@@ -34,142 +42,238 @@ position:fixed;
 top:0;
 left:0;
 right:0;
-height:65px;
-background:rgba(0,0,0,.94);
-backdrop-filter:blur(15px);
+height:72px;
+background:rgba(8,17,14,.94);
+backdrop-filter:blur(18px);
 border-bottom:1px solid var(--border);
 z-index:100;
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:0 18px;
+padding:0 22px;
 }
 
 .brand{
 display:flex;
 align-items:center;
-gap:11px;
+gap:12px;
 }
 
 .logo{
-width:39px;
-height:39px;
-background:var(--green);
-border-radius:50%;
+width:43px;
+height:43px;
+border-radius:14px;
+background:linear-gradient(145deg,#278c65,#10513b);
 display:grid;
 place-items:center;
-font-size:20px;
+font-size:22px;
+box-shadow:0 5px 18px #176b5040;
 }
 
 .brand h2{
-font-size:17px;
+font-size:16px;
 margin:0;
+font-weight:800;
+letter-spacing:.3px;
 }
 
 .brand small{
 color:var(--muted);
-font-size:11px;
+font-size:10px;
+display:block;
+margin-top:3px;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.clock{
+text-align:right;
+padding-right:13px;
+border-right:1px solid var(--border);
+}
+
+.clock-time{
+font-size:16px;
+font-weight:800;
+color:var(--gold);
+font-variant-numeric:tabular-nums;
+}
+
+.clock-date{
+font-size:9px;
+color:var(--muted);
+margin-top:3px;
+}
+
+.live{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:10px;
+color:#79d9a8;
+}
+
+.live-dot{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#42d58b;
+box-shadow:0 0 10px #42d58b;
+animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+50%{opacity:.35}
 }
 
 .logout{
 border:1px solid var(--border);
-background:#111;
-color:#ddd;
+background:#142019;
+color:#e2ebe5;
 padding:9px 14px;
-border-radius:22px;
+border-radius:25px;
 cursor:pointer;
+font-size:11px;
+font-weight:700;
 }
 
 /* MAIN */
 
 .container{
-max-width:650px;
+max-width:760px;
 margin:auto;
-padding-top:65px;
+padding-top:72px;
+min-height:100vh;
 border-left:1px solid var(--border);
 border-right:1px solid var(--border);
-min-height:100vh;
+background:#0a1510;
 }
 
 .page-title{
-padding:19px 17px;
+padding:23px 20px 20px;
 border-bottom:1px solid var(--border);
+background:
+radial-gradient(circle at 90% 0%,#1b4a352d,transparent 35%),
+#0d1913;
 }
 
 .page-title h2{
 margin:0;
-font-size:21px;
+font-size:23px;
+font-weight:800;
 }
 
 .page-title p{
 color:var(--muted);
-font-size:13px;
+font-size:12px;
+line-height:1.7;
 margin:7px 0 0;
+}
+
+.community-label{
+font-size:9px;
+letter-spacing:2px;
+color:var(--gold);
+font-weight:800;
+margin-bottom:8px;
 }
 
 /* LOGIN */
 
 #login{
 margin:35px 18px;
-padding:28px 20px;
-background:#0b1510;
-border:1px solid var(--border);
-border-radius:18px;
+padding:32px 23px;
+background:linear-gradient(145deg,#13271c,#0c1711);
+border:1px solid #2a4936;
+border-radius:22px;
 text-align:center;
+box-shadow:0 15px 50px #0005;
 }
 
 .login-logo{
-width:65px;
-height:65px;
-border-radius:50%;
-background:var(--green);
+width:75px;
+height:75px;
+border-radius:23px;
+background:linear-gradient(145deg,#25865e,#124d37);
 margin:0 auto 18px;
 display:grid;
 place-items:center;
-font-size:30px;
+font-size:34px;
+box-shadow:0 10px 25px #176b5040;
 }
 
 #login h2{
 font-size:23px;
+margin:0 0 10px;
 }
 
 #login p{
 color:var(--muted);
-line-height:1.6;
-font-size:14px;
+line-height:1.8;
+font-size:13px;
 }
 
 #login input{
 width:100%;
-padding:15px;
-margin:8px 0;
-background:#000;
-border:1px solid #29352e;
-border-radius:10px;
+padding:16px;
+margin:12px 0 5px;
+background:#08110d;
+border:1px solid #30463a;
+border-radius:12px;
 color:white;
 outline:none;
-font-size:15px;
+font-size:14px;
 }
 
 #login input:focus{
 border-color:var(--gold);
+box-shadow:0 0 0 3px #dfbd7815;
 }
 
 .join-btn{
 width:100%;
-padding:14px;
-margin-top:12px;
+padding:15px;
+margin-top:13px;
 border:0;
-border-radius:30px;
-background:var(--green);
+border-radius:12px;
+background:linear-gradient(110deg,#176b50,#2caa79);
 color:white;
-font-weight:bold;
-font-size:15px;
+font-weight:800;
+font-size:14px;
 cursor:pointer;
 }
 
 #err{
-color:#ff7777!important;
+color:#ff8585!important;
+}
+
+/* CHAT STATUS */
+
+.status{
+padding:13px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+background:#101d16;
+border-bottom:1px solid var(--border);
+font-size:11px;
+color:var(--muted);
+}
+
+.status-left{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.status-right{
+color:var(--gold);
+font-size:10px;
 }
 
 /* COMPOSER */
@@ -177,20 +281,20 @@ color:#ff7777!important;
 .composer{
 display:flex;
 gap:12px;
-padding:18px;
-border-bottom:8px solid #101511;
+padding:19px;
+background:#0e1a13;
+border-bottom:1px solid var(--border);
 }
 
 .avatar{
-width:43px;
-height:43px;
+width:42px;
+height:42px;
 flex-shrink:0;
-border-radius:50%;
+border-radius:15px;
 display:grid;
 place-items:center;
-font-size:17px;
-font-weight:bold;
-background:var(--green);
+font-size:16px;
+font-weight:800;
 color:white;
 }
 
@@ -201,66 +305,99 @@ min-width:0;
 
 .compose-area textarea{
 width:100%;
-min-height:75px;
+min-height:72px;
 resize:none;
-background:transparent;
-border:0;
+background:#14231b;
+border:1px solid #283b30;
+border-radius:13px;
 outline:none;
 color:white;
 font-family:inherit;
-font-size:17px;
-padding:10px 0;
+font-size:14px;
+padding:14px;
+line-height:1.6;
+}
+
+.compose-area textarea:focus{
+border-color:#348d68;
 }
 
 .compose-area textarea::placeholder{
-color:#758078;
+color:#75877b;
 }
 
 .compose-bottom{
 display:flex;
 justify-content:space-between;
 align-items:center;
-border-top:1px solid var(--border);
-padding-top:12px;
+padding-top:11px;
+gap:10px;
 }
 
 .compose-bottom small{
 color:var(--muted);
-font-size:11px;
+font-size:10px;
 }
 
 .send-btn{
-background:var(--green);
+background:linear-gradient(110deg,#176b50,#2caa79);
 color:white;
 border:0;
-border-radius:25px;
-padding:11px 23px;
-font-weight:bold;
-font-size:14px;
+border-radius:10px;
+padding:11px 20px;
+font-weight:800;
+font-size:12px;
 cursor:pointer;
 }
 
 .send-btn:disabled{
 opacity:.5;
+cursor:wait;
 }
 
 /* FEED */
 
+.feed-heading{
+padding:17px 19px 12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.feed-heading h3{
+font-size:13px;
+margin:0;
+}
+
+.feed-heading span{
+font-size:10px;
+color:var(--muted);
+}
+
 #msgs{
 display:flex;
 flex-direction:column;
+gap:0;
+padding-bottom:15px;
 }
+
+/* MESSAGE */
 
 .msg{
 display:flex;
-gap:12px;
-padding:17px;
-border-bottom:1px solid var(--border);
-transition:background .2s;
+gap:11px;
+padding:17px 18px;
+border-bottom:1px solid #1d2b23;
+animation:appear .3s ease;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 .msg:hover{
-background:#080e0a;
+background:#ffffff04;
 }
 
 .msg-content{
@@ -272,42 +409,62 @@ min-width:0;
 display:flex;
 align-items:center;
 flex-wrap:wrap;
-gap:6px;
-margin-bottom:7px;
+gap:7px;
+margin-bottom:8px;
 }
 
 .msg-name{
-font-weight:bold;
-font-size:14px;
-color:#f2f6f3;
+font-weight:800;
+font-size:12px;
+color:#f0f6f1;
 }
 
-.verified{
-color:#d6a84f;
-font-size:13px;
+.you-label{
+font-size:9px;
+color:var(--gold);
+background:#dfbd7818;
+border:1px solid #dfbd7835;
+padding:3px 7px;
+border-radius:20px;
 }
 
 .msg-time{
-font-size:12px;
-color:var(--muted);
+font-size:10px;
+color:#829389;
+font-variant-numeric:tabular-nums;
+}
+
+.msg-bubble{
+display:inline-block;
+max-width:100%;
+background:#17251e;
+border:1px solid #293b30;
+border-radius:3px 15px 15px 15px;
+padding:12px 14px;
+}
+
+.msg.mine .msg-bubble{
+background:linear-gradient(140deg,#174a37,#15583e);
+border-color:#276d4d;
+border-radius:15px 3px 15px 15px;
 }
 
 .msg-text{
-font-size:15px;
-line-height:1.65;
+font-size:13px;
+line-height:1.75;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
-color:#e0e8e2;
+color:#e4eee7;
 margin:0;
 }
 
-.msg-actions{
+.msg-bottom{
 display:flex;
-justify-content:space-between;
-max-width:260px;
-margin-top:13px;
-color:#78877d;
-font-size:12px;
+align-items:center;
+gap:12px;
+margin-top:8px;
+font-size:9px;
+color:#75877b;
 }
 
 .msg-actions span{
@@ -318,23 +475,10 @@ cursor:pointer;
 color:var(--gold);
 }
 
-/* STATUS */
-
-.status{
-padding:13px 17px;
-color:var(--muted);
-font-size:12px;
-border-bottom:1px solid var(--border);
-text-align:center;
-}
-
-.online-dot{
-display:inline-block;
-width:7px;
-height:7px;
-background:#39c982;
-border-radius:50%;
-margin-right:5px;
+.message-check{
+color:#8dddb2;
+margin-left:auto;
+font-size:10px;
 }
 
 /* EMPTY */
@@ -346,21 +490,55 @@ color:var(--muted);
 }
 
 .empty-icon{
-font-size:40px;
-margin-bottom:12px;
+width:70px;
+height:70px;
+margin:0 auto 15px;
+border-radius:22px;
+background:#172a20;
+display:grid;
+place-items:center;
+font-size:30px;
 }
 
 .empty h3{
 color:white;
+font-size:16px;
+margin:8px 0;
 }
 
-/* BOTTOM */
+.empty p{
+font-size:12px;
+line-height:1.7;
+}
+
+/* NEW MESSAGE NOTICE */
+
+.new-notice{
+display:none;
+position:sticky;
+top:80px;
+z-index:10;
+width:max-content;
+max-width:90%;
+margin:12px auto;
+padding:9px 15px;
+border-radius:30px;
+background:#dfbd78;
+color:#102b20;
+font-size:10px;
+font-weight:800;
+box-shadow:0 5px 20px #0005;
+cursor:pointer;
+}
+
+/* FOOTER */
 
 .bottom-note{
 text-align:center;
-padding:22px;
-color:#65746a;
-font-size:11px;
+padding:25px 15px;
+color:#728278;
+font-size:10px;
+line-height:1.9;
 border-top:1px solid var(--border);
 }
 
@@ -368,40 +546,84 @@ border-top:1px solid var(--border);
 
 @media(max-width:600px){
 
-.container{
-width:100%;
-border:0;
-}
-
 header{
-padding:0 13px;
+height:66px;
+padding:0 11px;
 }
 
-.brand h2{
-font-size:15px;
+.container{padding-top:66px}
+
+.brand{gap:8px}
+
+.logo{
+width:37px;
+height:37px;
+font-size:19px;
+border-radius:12px;
 }
 
-.page-title{
-padding:17px;
+.brand h2{font-size:13px}
+.brand small{font-size:9px}
+
+.header-right{gap:8px}
+
+.clock{padding-right:8px}
+
+.clock-time{font-size:13px}
+.clock-date{font-size:8px}
+
+.live{font-size:9px}
+
+.logout{
+padding:8px 10px;
+font-size:10px;
 }
 
-.composer{
-padding:14px 12px;
-}
+.page-title{padding:19px 15px}
 
-.msg{
-padding:15px 12px;
-}
+.page-title h2{font-size:20px}
 
-.msg-text{
+.page-title p{font-size:11px}
+
+.status{padding:12px}
+
+.composer{padding:13px 11px;gap:9px}
+
+.avatar{
+width:37px;
+height:37px;
+border-radius:12px;
 font-size:14px;
 }
 
-#login{
-margin:25px 12px;
+.compose-area textarea{
+min-height:65px;
+font-size:13px;
+padding:12px;
 }
 
+.msg{
+padding:15px 11px;
+gap:9px;
 }
+
+.msg-text{font-size:13px}
+
+.msg-bubble{padding:11px 12px}
+
+.msg-name{font-size:11px}
+
+.msg-time{font-size:9px}
+
+#login{
+margin:25px 12px;
+padding:26px 17px;
+}
+
+.feed-heading{padding:15px 13px 10px}
+
+}
+
 </style>
 </head>
 
@@ -417,18 +639,32 @@ margin:25px 12px;
 </div>
 </div>
 
-<button class="logout" onclick="logout()" id="logoutBtn"
-style="display:none">
+<div class="header-right">
+
+<div class="clock">
+<div class="clock-time" id="clockTime">--:--:--</div>
+<div class="clock-date" id="clockDate">Inapakia tarehe...</div>
+</div>
+
+<div class="live">
+<span class="live-dot"></span>
+LIVE
+</div>
+
+<button class="logout" onclick="logout()" id="logoutBtn" style="display:none">
 Toka ↗
 </button>
+
+</div>
 
 </header>
 
 <div class="container">
 
 <div class="page-title">
-<h2>Community</h2>
-<p>Jukwaa la maarifa, majadiliano na kujifunza pamoja.</p>
+<div class="community-label">JAMII YA MAARIFA</div>
+<h2>Community 💬</h2>
+<p>Shiriki mawazo, jadili, uliza maswali na jifunze pamoja na wengine.</p>
 </div>
 
 <!-- LOGIN -->
@@ -440,8 +676,8 @@ Toka ↗
 <h2>Karibu Maarifa Bure</h2>
 
 <p>
-Jiunge na jamii yetu na shiriki mawazo,
-maarifa na uzoefu wako.
+Jiunge na jamii yetu na uwe sehemu ya watu wanaopenda
+maarifa, kujifunza na kubadilishana mawazo.
 </p>
 
 <input id="myName"
@@ -462,8 +698,16 @@ Ingia kwenye Community →
 <div id="chat" style="display:none">
 
 <div class="status">
-<span class="online-dot"></span>
-Karibu kwenye mijadala ya Maarifa Bure
+
+<div class="status-left">
+<span class="live-dot"></span>
+Jukwaa la majadiliano liko tayari
+</div>
+
+<div class="status-right" id="connectionStatus">
+● Linaendelea
+</div>
+
 </div>
 
 <!-- COMPOSER -->
@@ -477,7 +721,7 @@ Karibu kwenye mijadala ya Maarifa Bure
 <textarea
 id="txt"
 maxlength="2000"
-placeholder="Una mawazo gani leo? Shiriki na jamii..."></textarea>
+placeholder="Andika ujumbe wako hapa... Shiriki maarifa yako."></textarea>
 
 <div class="compose-bottom">
 
@@ -486,7 +730,7 @@ placeholder="Una mawazo gani leo? Shiriki na jamii..."></textarea>
 <button class="send-btn"
 id="sendBtn"
 onclick="send()">
-Chapisha ↑
+Tuma ujumbe ↑
 </button>
 
 </div>
@@ -495,14 +739,23 @@ Chapisha ↑
 
 </div>
 
-<!-- POSTS -->
+<div class="new-notice" id="newNotice" onclick="goToLatest()">
+↓ Ujumbe mpya umefika
+</div>
+
+<div class="feed-heading">
+<h3>🗨️ Mazungumzo ya jamii</h3>
+<span id="messageCount">Inapakia...</span>
+</div>
+
+<!-- MESSAGES -->
 
 <div id="msgs">
 
 <div class="empty">
 <div class="empty-icon">💬</div>
-<h3>Karibu!</h3>
-Subiri ujumbe upakie...
+<h3>Karibu kwenye Community!</h3>
+<p>Ujumbe wa jamii utaonekana hapa.</p>
 </div>
 
 </div>
@@ -533,10 +786,38 @@ let timer = null;
 let lastSignature = "";
 let loading = false;
 let sending = false;
-
-/* ELEMENTS */
+let knownMessages = new Set();
 
 const $ = id => document.getElementById(id);
+
+/* LIVE CLOCK - TANZANIA */
+
+function updateClock(){
+
+const now = new Date();
+
+$("clockTime").textContent =
+new Intl.DateTimeFormat("sw-TZ",{
+timeZone:"Africa/Dar_es_Salaam",
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit",
+hour12:false
+}).format(now);
+
+$("clockDate").textContent =
+new Intl.DateTimeFormat("sw-TZ",{
+timeZone:"Africa/Dar_es_Salaam",
+weekday:"short",
+day:"numeric",
+month:"short",
+year:"numeric"
+}).format(now);
+
+}
+
+updateClock();
+setInterval(updateClock,1000);
 
 /* AVATAR */
 
@@ -545,58 +826,63 @@ return (name.trim()[0] || "M").toUpperCase();
 }
 
 function avatarColor(name){
-const colors = [
+
+const colors=[
 "#176b50",
 "#245b83",
 "#73518c",
 "#8b6330",
 "#a34f55",
-"#426b76"
+"#426b76",
+"#387c69",
+"#685b9c"
 ];
 
-let n = 0;
+let n=0;
 
 for(let i=0;i<name.length;i++){
-n += name.charCodeAt(i);
+n+=name.charCodeAt(i);
 }
 
-return colors[n % colors.length];
+return colors[n%colors.length];
+
 }
 
 /* LOGIN */
 
 function join(){
 
-let n = $("myName").value.trim();
+let n=$("myName").value.trim();
 
 if(!n){
-$("err").textContent = "Tafadhali andika jina lako kwanza.";
+$("err").textContent="Tafadhali andika jina lako kwanza.";
 return;
 }
 
-me = n;
+me=n;
 
 localStorage.setItem("mb_name",me);
 
 showChat();
+
 }
 
 /* SHOW CHAT */
 
 function showChat(){
 
-$("login").style.display = "none";
-$("chat").style.display = "block";
-$("logoutBtn").style.display = "block";
+$("login").style.display="none";
+$("chat").style.display="block";
+$("logoutBtn").style.display="block";
 
-$("myAvatar").textContent = initial(me);
-$("myAvatar").style.background = avatarColor(me);
+$("myAvatar").textContent=initial(me);
+$("myAvatar").style.background=avatarColor(me);
 
 load();
 
 if(timer) clearInterval(timer);
 
-timer = setInterval(load,5000);
+timer=setInterval(load,5000);
 
 }
 
@@ -604,44 +890,52 @@ timer = setInterval(load,5000);
 
 function logout(){
 
-if(!confirm("Unataka kutoka kwenye Community?")) return;
+if(!confirm("Unataka kutoka kwenye Community?"))return;
 
 localStorage.removeItem("mb_name");
 
-if(timer) clearInterval(timer);
+if(timer)clearInterval(timer);
 
 location.reload();
 
 }
 
-/* ESCAPE HTML */
-
-function escapeHtml(s){
-
-return String(s).replace(/[&<>"']/g,function(c){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[c];
-});
-
-}
-
-/* FORMAT TIME */
+/* TIME FORMAT */
 
 function formatTime(date){
 
-if(!date) return "";
+if(!date)return "";
 
-return new Date(date).toLocaleString("sw-TZ",{
+const d=new Date(date);
+
+if(isNaN(d.getTime()))return "";
+
+return new Intl.DateTimeFormat("sw-TZ",{
+timeZone:"Africa/Dar_es_Salaam",
+hour:"2-digit",
+minute:"2-digit",
+hour12:false
+}).format(d);
+
+}
+
+function formatFullDate(date){
+
+if(!date)return "";
+
+const d=new Date(date);
+
+if(isNaN(d.getTime()))return "";
+
+return new Intl.DateTimeFormat("sw-TZ",{
+timeZone:"Africa/Dar_es_Salaam",
 day:"numeric",
 month:"short",
+year:"numeric",
 hour:"2-digit",
-minute:"2-digit"
-});
+minute:"2-digit",
+hour12:false
+}).format(d);
 
 }
 
@@ -649,13 +943,13 @@ minute:"2-digit"
 
 async function load(){
 
-if(loading) return;
+if(loading)return;
 
-loading = true;
+loading=true;
 
 try{
 
-let r = await fetch(
+let r=await fetch(
 URL+"?select=name,message,created_at&order=created_at.desc&limit=100",
 {
 headers:{
@@ -665,19 +959,39 @@ Authorization:"Bearer "+KEY
 }
 );
 
-if(!r.ok) throw new Error("HTTP "+r.status);
+if(!r.ok)throw new Error("HTTP "+r.status);
 
-let data = await r.json();
+let data=await r.json();
 
-if(!Array.isArray(data)) throw new Error("Invalid data");
+if(!Array.isArray(data))throw new Error("Invalid data");
 
-const signature = JSON.stringify(data);
+$("connectionStatus").textContent="● Limeunganishwa";
 
-if(signature !== lastSignature){
+const signature=JSON.stringify(data);
 
-lastSignature = signature;
+if(signature!==lastSignature){
+
+const oldIds=new Set(knownMessages);
+
+knownMessages=new Set(
+data.map(m=>String(m.created_at)+"|"+m.name+"|"+m.message)
+);
+
+const hasNew=data.some(m=>
+!oldIds.has(String(m.created_at)+"|"+m.name+"|"+m.message)
+);
+
+const nearBottom=
+window.innerHeight+window.scrollY>=
+document.body.scrollHeight-180;
+
+lastSignature=signature;
 
 renderMessages(data);
+
+if(hasNew && oldIds.size>0 && !nearBottom){
+$("newNotice").style.display="block";
+}
 
 }
 
@@ -685,127 +999,160 @@ renderMessages(data);
 
 console.error("Load error:",e);
 
-$("msgs").dataset.error = "true";
+$("connectionStatus").textContent="● Muunganisho unasubiri";
 
 }finally{
 
-loading = false;
+loading=false;
 
 }
 
 }
 
-/* RENDER FEED */
+/* RENDER MESSAGES */
 
 function renderMessages(data){
 
-const box = $("msgs");
+const box=$("msgs");
 
-const wasNearBottom =
-window.innerHeight + window.scrollY >=
-document.body.scrollHeight - 150;
+const nearBottom=
+window.innerHeight+window.scrollY>=
+document.body.scrollHeight-180;
 
-if(data.length === 0){
+if(data.length===0){
 
-box.innerHTML = `
+box.innerHTML=`
 <div class="empty">
 <div class="empty-icon">💬</div>
 <h3>Bado hakuna ujumbe</h3>
-Kuwa mtu wa kwanza kushiriki mawazo yako!
+<p>Kuwa mtu wa kwanza kushiriki mawazo yako katika jamii!</p>
 </div>
 `;
+
+$("messageCount").textContent="Ujumbe 0";
 
 return;
 
 }
 
-box.innerHTML = "";
+$("messageCount").textContent=
+"Ujumbe "+data.length;
+
+box.innerHTML="";
 
 data.slice().reverse().forEach(m=>{
 
-const item = document.createElement("article");
+const isMine=
+(me && (m.name || "").toLowerCase()===me.toLowerCase());
 
-item.className = "msg";
+const item=document.createElement("article");
 
-const av = document.createElement("div");
+item.className="msg"+(isMine?" mine":"");
 
-av.className = "avatar";
-av.textContent = initial(m.name || "M");
-av.style.background = avatarColor(m.name || "M");
+const av=document.createElement("div");
 
-const content = document.createElement("div");
+av.className="avatar";
+av.textContent=initial(m.name||"M");
+av.style.background=avatarColor(m.name||"M");
 
-content.className = "msg-content";
+const content=document.createElement("div");
 
-const top = document.createElement("div");
+content.className="msg-content";
 
-top.className = "msg-top";
+const top=document.createElement("div");
 
-const name = document.createElement("span");
+top.className="msg-top";
 
-name.className = "msg-name";
-name.textContent = m.name || "Mgeni";
+const name=document.createElement("span");
 
-const time = document.createElement("span");
+name.className="msg-name";
+name.textContent=m.name||"Mgeni";
 
-time.className = "msg-time";
-time.textContent = "· " + formatTime(m.created_at);
+top.appendChild(name);
 
-top.append(name,time);
+if(isMine){
 
-const message = document.createElement("p");
+const you=document.createElement("span");
 
-message.className = "msg-text";
-message.textContent = m.message || "";
+you.className="you-label";
+you.textContent="WEWE";
 
-const actions = document.createElement("div");
+top.appendChild(you);
 
-actions.className = "msg-actions";
+}
 
-const comment = document.createElement("span");
+const time=document.createElement("span");
 
-comment.textContent = "💬 Community";
+time.className="msg-time";
+time.textContent="· "+formatTime(m.created_at);
+time.title=formatFullDate(m.created_at);
 
-const share = document.createElement("span");
+top.appendChild(time);
 
-share.textContent = "↗ Shiriki";
+const bubble=document.createElement("div");
 
-share.onclick = async ()=>{
+bubble.className="msg-bubble";
+
+const message=document.createElement("p");
+
+message.className="msg-text";
+message.textContent=m.message||"";
+
+bubble.appendChild(message);
+
+const bottom=document.createElement("div");
+
+bottom.className="msg-bottom";
+
+const date=document.createElement("span");
+
+date.textContent=formatFullDate(m.created_at);
+
+const share=document.createElement("span");
+
+share.className="msg-actions";
+share.textContent="↗ Shiriki";
+
+share.onclick=async()=>{
+
+const text=(m.name||"Mgeni")+": "+(m.message||"");
 
 if(navigator.share){
 
 try{
-
 await navigator.share({
 title:"Maarifa Bure Community",
-text:(m.name || "Mgeni")+": "+(m.message || "")
+text:text
 });
-
 }catch(e){}
 
 }else{
 
 try{
-
-await navigator.clipboard.writeText(
-(m.name || "Mgeni")+": "+(m.message || "")
-);
-
+await navigator.clipboard.writeText(text);
 alert("Ujumbe umenakiliwa.");
-
 }catch(e){
-
 alert("Imeshindikana kunakili ujumbe.");
-
 }
 
 }
 
 };
 
-actions.append(comment,share);
+bottom.append(date,share);
 
-content.append(top,message,actions);
+if(isMine){
+
+const check=document.createElement("span");
+
+check.className="message-check";
+check.textContent="✓ Imetumwa";
+
+bottom.appendChild(check);
+
+}
+
+content.append(top,bubble,bottom);
 
 item.append(av,content);
 
@@ -813,7 +1160,7 @@ box.appendChild(item);
 
 });
 
-if(wasNearBottom){
+if(nearBottom){
 
 window.scrollTo({
 top:document.body.scrollHeight,
@@ -824,11 +1171,24 @@ behavior:"smooth"
 
 }
 
+/* NEW MESSAGE BUTTON */
+
+function goToLatest(){
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+$("newNotice").style.display="none";
+
+}
+
 /* CHARACTER COUNT */
 
 $("txt").addEventListener("input",function(){
 
-$("charCount").textContent =
+$("charCount").textContent=
 this.value.length+" / 2000";
 
 });
@@ -837,24 +1197,29 @@ this.value.length+" / 2000";
 
 async function send(){
 
-if(sending) return;
+if(sending)return;
 
-let input = $("txt");
+let input=$("txt");
 
-let message = input.value.trim();
+let message=input.value.trim();
 
-if(!message) return;
+if(!message)return;
 
-if(message.length > 2000) return;
+if(message.length>2000)return;
 
-sending = true;
+if(!me){
+alert("Tafadhali ingia kwanza.");
+return;
+}
 
-$("sendBtn").disabled = true;
-$("sendBtn").textContent = "Inatuma...";
+sending=true;
+
+$("sendBtn").disabled=true;
+$("sendBtn").textContent="Inatuma...";
 
 try{
 
-let r = await fetch(URL,{
+let r=await fetch(URL,{
 
 method:"POST",
 
@@ -878,11 +1243,18 @@ throw new Error("HTTP "+r.status);
 
 }
 
-input.value = "";
+input.value="";
 
-$("charCount").textContent = "0 / 2000";
+$("charCount").textContent="0 / 2000";
+
+$("newNotice").style.display="none";
 
 await load();
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
 
 }catch(e){
 
@@ -892,10 +1264,10 @@ console.error(e);
 
 }finally{
 
-sending = false;
+sending=false;
 
-$("sendBtn").disabled = false;
-$("sendBtn").textContent = "Chapisha ↑";
+$("sendBtn").disabled=false;
+$("sendBtn").textContent="Tuma ujumbe ↑";
 
 input.focus();
 
@@ -907,7 +1279,7 @@ input.focus();
 
 $("txt").addEventListener("keydown",function(e){
 
-if(e.key === "Enter" && !e.shiftKey){
+if(e.key==="Enter"&&!e.shiftKey){
 
 e.preventDefault();
 
@@ -919,14 +1291,12 @@ send();
 
 /* YEAR */
 
-$("year").textContent = new Date().getFullYear();
+$("year").textContent=new Date().getFullYear();
 
 /* START */
 
 if(me){
-
 showChat();
-
 }
 
 </script>
